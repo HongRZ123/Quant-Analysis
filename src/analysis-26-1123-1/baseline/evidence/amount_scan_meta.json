@@ -1,0 +1,103 @@
+{
+  "benchmark": "000985",
+  "fixed_industries": [
+    "801010",
+    "801030",
+    "801040",
+    "801050",
+    "801080",
+    "801110",
+    "801120",
+    "801130",
+    "801140",
+    "801150",
+    "801160",
+    "801170",
+    "801180",
+    "801200",
+    "801210",
+    "801230",
+    "801710",
+    "801720",
+    "801730",
+    "801740",
+    "801750",
+    "801760",
+    "801770",
+    "801780",
+    "801790",
+    "801880",
+    "801890",
+    "801950",
+    "801960",
+    "801970",
+    "801980"
+  ],
+  "input_calendar_n": 1137,
+  "input_calendar_start": "2021-12-13",
+  "input_calendar_end": "2026-08-20",
+  "complete_same_day_n_before_warmup": 1136,
+  "invalid_price_dates": 1,
+  "invalid_amount_dates": 0,
+  "sector_sum_to_benchmark_amount_min": 0.9449639140252002,
+  "sector_sum_to_benchmark_amount_max": 1.0641161722814951,
+  "sector_sum_to_benchmark_amount_above_1_days": 869,
+  "origin_start": "2022-04-14",
+  "origin_end": "2026-08-19",
+  "joint_origin_n": 1056,
+  "segment_n": {
+    "all": 1056,
+    "early": 536,
+    "late": 520,
+    "market_down_quiet": 297,
+    "market_down_active": 226,
+    "market_up_quiet": 237,
+    "market_up_active": 296
+  },
+  "segment_coverage": {
+    "all": [
+      "2022-04-14",
+      "2026-08-19"
+    ],
+    "early": [
+      "2022-04-14",
+      "2024-06-28"
+    ],
+    "late": [
+      "2024-07-01",
+      "2026-08-19"
+    ],
+    "market_down_quiet": [
+      "2022-04-14",
+      "2026-08-19"
+    ],
+    "market_down_active": [
+      "2022-05-25",
+      "2026-07-13"
+    ],
+    "market_up_quiet": [
+      "2022-04-15",
+      "2026-08-18"
+    ],
+    "market_up_active": [
+      "2022-05-05",
+      "2026-07-06"
+    ]
+  },
+  "window": 60,
+  "minimum_history": 40,
+  "minimum_cell_each_side": 5,
+  "split_date": "2024-07-01",
+  "definitions": {
+    "price": "close / prev_close - 1, less same-day benchmark simple return",
+    "own_amount": "100 * ln(amount / own previous-window median amount)",
+    "share_change": "daily change (percentage points) in amount / fixed-sector amount sum",
+    "market_state": "previous-session benchmark return and the previous-session fixed-sector amount sum versus its trailing median",
+    "price_magnitude": "absolute benchmark-excess return cutoff of prior window median",
+    "activity_magnitude": "absolute activity cutoff of prior window median",
+    "weights": "harmonic overlap per passed stratum, applied equally to both comparison groups and both horizons"
+  },
+  "condition_rows": 78120,
+  "case_rows": 216,
+  "example_origin_rows": 2961
+}

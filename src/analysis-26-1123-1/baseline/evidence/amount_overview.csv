@@ -1,0 +1,13 @@
+metric,comparison,condition,horizon,pair_n,median_abs_price_bps,same_sign_price_bps_pct,median_abs_activity,same_sign_activity_pct,median_abs_win_b_pp,same_sign_win_b_pp_pct
+own_amount,activity_given_price,source_price_down,0,900,8.982274,56.444444,14.716193,76.666667,3.760699,57.666667
+own_amount,activity_given_price,source_price_down,1,900,6.589192,48.333333,11.858128,68.666667,2.904641,49.777778
+own_amount,activity_given_price,source_price_up,0,900,10.867514,54.111111,12.857449,76.888889,4.141551,51.777778
+own_amount,activity_given_price,source_price_up,1,900,6.931543,51.111111,11.110513,72.555556,3.434069,52.222222
+own_amount,price_given_activity,match_activity_and_price_magnitude,0,930,32.477685,77.634409,2.881673,63.440860,13.372886,81.505376
+own_amount,price_given_activity,match_activity_and_price_magnitude,1,930,4.594375,50.000000,2.695809,61.505376,2.148255,52.688172
+share_change,activity_given_price,source_price_down,0,930,10.160208,58.709677,0.037461,66.129032,4.453692,58.602151
+share_change,activity_given_price,source_price_down,1,930,6.552608,47.311828,0.020533,53.225806,2.949391,50.537634
+share_change,activity_given_price,source_price_up,0,930,10.875324,61.720430,0.035215,61.720430,4.584851,61.182796
+share_change,activity_given_price,source_price_up,1,930,7.767055,49.462366,0.023082,52.580645,3.296371,50.645161
+share_change,price_given_activity,match_activity_and_price_magnitude,0,930,30.983506,77.849462,0.027914,63.333333,12.501746,80.322581
+share_change,price_given_activity,match_activity_and_price_magnitude,1,930,5.312121,48.924731,0.018224,52.688172,2.303692,47.634409

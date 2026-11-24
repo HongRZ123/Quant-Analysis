@@ -1,0 +1,37 @@
+{
+  "classification": {
+    "source": "本次分析输入",
+    "name_catalogue": "本次分析输入",
+    "name_catalogue_date": "2026-11-02",
+    "records": 9249,
+    "ambiguous_interval_records": 0,
+    "symbols": 5520,
+    "first_effective": "2002-12-10",
+    "last_effective": "2026-10-22"
+  },
+  "data_quality": {
+    "symbols_in_quotes": 5503,
+    "symbols_with_no_factor_key": 90,
+    "overlap_slots": 0,
+    "implausible_adjusted_quotes": 5,
+    "quotes_with_both_return_formulas": 7626415,
+    "abs_gap_over_2bp_factor_vs_prev_close": 4663,
+    "ex_factor_change_events": 25670,
+    "abs_gap_over_2bp_without_factor_change": 0,
+    "total_stock_return_obs_in_active": 7626415
+  },
+  "result": {
+    "groups": 30,
+    "sample_dates": 1607,
+    "all_industry_days": 48210,
+    "verified_industry_days": 48041,
+    "first": "2020-01-03",
+    "last": "2026-08-20",
+    "median_return_coverage": 1.0,
+    "valid_weighted_positive_industry_days": 23354,
+    "weighted_positive_with_minority_up_industry_days": 4653,
+    "equal_vs_amount_weight_opposite_days": 6648,
+    "median_equal_top5": 0.18538860341221347,
+    "median_amount_weight_top5": 0.4496174792634153
+  }
+}

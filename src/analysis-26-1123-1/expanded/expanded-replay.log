@@ -1,0 +1,87 @@
+Running history_scan.py
+SW2003 {'era': 'SW2003', 'industries': 23, 'first_level_date': '2005-01-04', 'last': '2014-02-20', 'calendar_days': 2213, 'price_n': 2212, 'adjusted_n': 2061, 'common_price_amount_volume': 2212, 'raw': {'median': 0.8134091780045231, 'q10': 0.6856569246067659, 'q90': 0.9036760827451261, 'negative': 0.0}, 'adjusted': {'median': 0.10417191501439582, 'q10': -0.20322709198043667, 'q90': 0.3687627147856926, 'negative': 0.36363636363636365}, 'primary_broad': '801003.INDX', 'alt_CSI300': {'median': 0.31409685493321454, 'q10': -0.0914240053382604, 'q90': 0.587297699028976, 'negative': 0.19367588932806323}, 'unified_sw_A': {'median': 0.10417191501439582, 'q10': -0.20322709198043667, 'q90': 0.3687627147856926, 'negative': 0.36363636363636365}}
+SW2014 {'era': 'SW2014', 'industries': 28, 'first_level_date': '2014-02-21', 'last': '2021-12-10', 'calendar_days': 1904, 'price_n': 1903, 'adjusted_n': 1813, 'common_price_amount_volume': 1903, 'raw': {'median': 0.7278807472612011, 'q10': 0.5534455350959223, 'q90': 0.8576249283791773, 'negative': 0.0}, 'adjusted': {'median': 0.033685059615099835, 'q10': -0.2666616277376184, 'q90': 0.3347898353109061, 'negative': 0.42328042328042326}, 'primary_broad': '000985.XSHG', 'alt_CSI300': {'median': 0.35823467677195475, 'q10': -0.18073905064478923, 'q90': 0.6594185497633793, 'negative': 0.19047619047619047}, 'unified_sw_A': {'median': 0.025076713452194005, 'q10': -0.2698538815253471, 'q90': 0.31026311713067434, 'negative': 0.4444444444444444}}
+SW2021 {'era': 'SW2021', 'industries': 31, 'first_level_date': '2021-12-13', 'last': '2026-08-20', 'calendar_days': 1137, 'price_n': 1136, 'adjusted_n': 1046, 'common_price_amount_volume': 1136, 'raw': {'median': 0.5562699874382945, 'q10': 0.28859341284765555, 'q90': 0.7228677787669859, 'negative': 0.002150537634408602}, 'adjusted': {'median': 0.04353372825096186, 'q10': -0.2482261646675544, 'q90': 0.35534647542963416, 'negative': 0.4258064516129032}, 'primary_broad': '000985.XSHG', 'alt_CSI300': {'median': 0.18741178562378918, 'q10': -0.0883826719685147, 'q90': 0.49236945344813726, 'negative': 0.18064516129032257}, 'unified_sw_A': {'median': 0.04638570070733058, 'q10': -0.24822758149623417, 'q90': 0.3593578348592788, 'negative': 0.4236559139784946}}
+Running layer_scan.py
+SW2014 {'catalogue_listed': 107, 'expected_class_count': 104, 'accepted': 100, 'mapped_parent_groups': 28, 'multi_child_groups': 24, 'valid_return_days': 1903, 'ret_with_all_amount_volume': 1895, 'market_adjusted_days': 1813, 'within_parent': {'pairs': 178, 'raw_median': 0.7207598676481548, 'adjusted_median': 0.2797733596961707, 'both_upper_excess_pp': 2.9198859175088057}, 'cross_parent': {'pairs': 4772, 'raw_median': 0.6215622848103591, 'adjusted_median': 0.05958250541568706, 'both_upper_excess_pp': 0.7219924755678273}, 'parent_positive_multichild_industry_days': 24181, 'minority_child_up_days': 989}
+SW2021 {'catalogue_listed': 134, 'expected_class_count': 134, 'accepted': 124, 'mapped_parent_groups': 31, 'multi_child_groups': 30, 'valid_return_days': 1136, 'ret_with_all_amount_volume': 1136, 'market_adjusted_days': 1046, 'within_parent': {'pairs': 228, 'raw_median': 0.6981142231558186, 'adjusted_median': 0.4278946758677148, 'both_upper_excess_pp': 4.514320477582675}, 'cross_parent': {'pairs': 7398, 'raw_median': 0.469281309480139, 'adjusted_median': 0.042162242611100235, 'both_upper_excess_pp': 0.5499290978799393}, 'parent_positive_multichild_industry_days': 16902, 'minority_child_up_days': 859}
+Running third_level.py
+{"candidates": 346, "with_HDF": 275, "with_published_HDF": 259, "used": 259, "parents": 122, "n": 1136, "same": {"pairs": 271, "raw": 0.6967220231659109, "adjusted": 0.4396401902748257, "both_upper_excess_pp": 4.644964198806043}, "cross": {"pairs": 33140, "raw": 0.4441979467390724, "adjusted": 0.057231393913188766, "both_upper_excess_pp": 0.6770167714150663}}
+Running long_handoff.py
+SW2003 1 3 1969 62.67140680548502 14.880650076180801 23.743922204213938 {0.05: 26.882086355180213, 0.5: 29.184549356223176, 0.95: 31.601215821063974}
+SW2003 5 3 391 63.42710997442455 16.36828644501279 25.806451612903224 {0.05: 25.452442584127333, 0.5: 30.039525691699602, 0.95: 34.647237820372055}
+SW2014 1 6 1688 79.79857819905213 32.16824644549763 40.31180400890869 {0.05: 35.96314952323929, 0.5: 37.878787878787875, 0.95: 39.823114227818124}
+SW2014 5 6 335 76.71641791044776 29.55223880597015 38.52140077821012 {0.05: 31.314824373149328, 0.5: 35.37906137184115, 0.95: 39.70246356696738}
+SW2021 1 9 878 84.05466970387245 33.94077448747153 40.37940379403794 {0.05: 34.13787994242655, 0.5: 36.32707774798928, 0.95: 38.81704431378173}
+SW2021 5 9 173 86.70520231213872 31.79190751445087 36.666666666666664 {0.05: 27.691053122087602, 0.5: 33.108108108108105, 0.95: 38.35616438356164}
+Running pit_industry.py
+{
+  "classification": {
+    "source": "本次分析输入",
+    "name_catalogue": "本次分析输入",
+    "name_catalogue_date": "2026-11-02",
+    "records": 9249,
+    "ambiguous_interval_records": 0,
+    "symbols": 5520,
+    "first_effective": "2002-12-10",
+    "last_effective": "2026-10-22"
+  },
+  "data_quality": {
+    "symbols_in_quotes": 5503,
+    "symbols_with_no_factor_key": 90,
+    "overlap_slots": 0,
+    "implausible_adjusted_quotes": 5,
+    "quotes_with_both_return_formulas": 7626415,
+    "abs_gap_over_2bp_factor_vs_prev_close": 4663,
+    "ex_factor_change_events": 25670,
+    "abs_gap_over_2bp_without_factor_change": 0,
+    "total_stock_return_obs_in_active": 7626415
+  },
+  "result": {
+    "groups": 30,
+    "sample_dates": 1607,
+    "all_industry_days": 48210,
+    "verified_industry_days": 48041,
+    "first": "2020-01-03",
+    "last": "2026-08-20",
+    "median_return_coverage": 1.0,
+    "valid_weighted_positive_industry_days": 23354,
+    "weighted_positive_with_minority_up_industry_days": 4653,
+    "equal_vs_amount_weight_opposite_days": 6648,
+    "median_equal_top5": 0.18538860341221347,
+    "median_amount_weight_top5": 0.4496174792634153
+  }
+}
+Running overview.py
+{
+  "source": {
+    "primary": {
+      "path": "本次分析输入",
+      "sha256": "e1989988b03d0f3f8a54fd9dde0a437f7ba866076236c171907f6288e8d00d42",
+      "bytes": 668363830
+    },
+    "secondary": {
+      "path": "本次分析输入",
+      "sha256": "5c87b7aea5db0577ec03318c18966493ffc7eecdbd0eb122831686a432521683",
+      "bytes": 1411659936
+    }
+  },
+  "retained_l2_count": 49,
+  "retained_same_parent_l2_pairs": 58,
+  "matched_l2_pair_medians": {
+    "raw_SW2014": 0.80467047,
+    "raw_SW2021": 0.7541023995,
+    "adjusted_SW2014": 0.3994558425,
+    "adjusted_SW2021": 0.457442214,
+    "both_high_SW2014": 0.08357515965000001,
+    "both_high_SW2021": 0.09361924685,
+    "independence_SW2014": 0.0440590906,
+    "independence_SW2021": 0.043750875349999996
+  },
+  "identifier_catalogue_entries": 655
+}
+        n_overlap  different_close  different_prev_close  different_volume  different_total_turnover
+era                                                                                                 
+SW2003       2213                0                     0                 0                         0
+SW2014       1904                0                     0                 0                         0
+SW2021        882                0                     0                 0                         1

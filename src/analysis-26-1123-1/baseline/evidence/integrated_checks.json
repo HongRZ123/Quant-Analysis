@@ -1,0 +1,119 @@
+{
+  "source_scope_probe_sw_a_amount": {
+    "n": 1137,
+    "minimum": 0.9980532182046887,
+    "median": 0.9999999999849691,
+    "maximum": 1.0012996832405827
+  },
+  "sample_summaries": [
+    {
+      "sample": "price",
+      "n_raw": 1136,
+      "raw_median_pair_corr": 0.5611775555863286,
+      "n_residual": 1046,
+      "adjusted_median_pair_corr": 0.043533728250961884,
+      "first": "2021-12-14",
+      "last": "2026-08-20"
+    },
+    {
+      "sample": "joint_fields_no_feature_warmup",
+      "n_raw": 1136,
+      "raw_median_pair_corr": 0.5611775555863286,
+      "n_residual": 1046,
+      "adjusted_median_pair_corr": 0.043533728250961884,
+      "first": "2021-12-14",
+      "last": "2026-08-20"
+    },
+    {
+      "sample": "joint_fixed_condition_origins",
+      "n_raw": 1056,
+      "raw_median_pair_corr": 0.5621265980660604,
+      "n_residual": 1045,
+      "adjusted_median_pair_corr": 0.044089470878910714,
+      "first": "2022-04-14",
+      "last": "2026-08-19"
+    }
+  ],
+  "concentration_median": 0.2888521418274927,
+  "first_sample_volume_complete_dates": 1137,
+  "selected_cases": [
+    {
+      "benchmark": 0.07016240362903425,
+      "positive_industries": 30.0,
+      "within_industry_iqr": 0.05865494220302514,
+      "top3_concentration_share": 0.24406460715067085,
+      "relative_31_total_amount": 5.814164255808548,
+      "mean_industry": 0.058102410112522984,
+      "case": "widest_cross_section",
+      "date": "2024-10-08",
+      "strongest_industry": "801750",
+      "strongest_raw": 0.1322752389279298,
+      "weakest_industry": "801950",
+      "weakest_raw": -0.01017977913582857
+    },
+    {
+      "benchmark": 0.006625462157057838,
+      "positive_industries": 26.0,
+      "within_industry_iqr": 0.005273580854372573,
+      "top3_concentration_share": 0.47492053691415226,
+      "relative_31_total_amount": 1.0652156910822879,
+      "mean_industry": 0.006740952312563979,
+      "case": "highest_concentration",
+      "date": "2023-03-31",
+      "strongest_industry": "801760",
+      "strongest_raw": 0.052252524343177065,
+      "weakest_industry": "801110",
+      "weakest_raw": -0.01231398245293891
+    },
+    {
+      "benchmark": 0.09635501553163017,
+      "positive_industries": 31.0,
+      "within_industry_iqr": 0.02716971162287063,
+      "top3_concentration_share": 0.26198620113322085,
+      "relative_31_total_amount": 4.384970238432706,
+      "mean_industry": 0.09416339226329043,
+      "case": "max_up_market",
+      "date": "2024-09-30",
+      "strongest_industry": "801980",
+      "strongest_raw": 0.13531334803197814,
+      "weakest_industry": "801780",
+      "weakest_raw": 0.04723377822660191
+    },
+    {
+      "benchmark": -0.09242846823010054,
+      "positive_industries": 0.0,
+      "within_industry_iqr": 0.01664722594761625,
+      "top3_concentration_share": 0.3255931753139601,
+      "relative_31_total_amount": 1.0897582022705021,
+      "mean_industry": -0.09050911204137219,
+      "case": "max_down_market",
+      "date": "2025-04-07",
+      "strongest_industry": "801010",
+      "strongest_raw": -0.021370384410078658,
+      "weakest_industry": "801750",
+      "weakest_raw": -0.12550094423970914
+    },
+    {
+      "benchmark": 0.007751993147120384,
+      "positive_industries": 31.0,
+      "within_industry_iqr": 0.005382036037414828,
+      "top3_concentration_share": 0.2512545089154633,
+      "relative_31_total_amount": 1.184164035511536,
+      "mean_industry": 0.008298440780435236,
+      "case": "smallest_benchmark_return_when_all_industries_up",
+      "date": "2025-08-05",
+      "strongest_industry": "801230",
+      "strongest_raw": 0.019802833115578844,
+      "weakest_industry": "801150",
+      "weakest_raw": 0.0012160071994293808
+    }
+  ],
+  "selected_influential_pair_counts": {
+    "2024-10-08": 199,
+    "2026-07-01": 114,
+    "2026-07-20": 81,
+    "2026-07-10": 69,
+    "2024-10-09": 62,
+    "2026-07-02": 59
+  }
+}

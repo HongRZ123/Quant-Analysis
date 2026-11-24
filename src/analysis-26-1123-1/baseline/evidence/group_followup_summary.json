@@ -1,0 +1,99 @@
+{
+  "formation_start": "2022-04-29",
+  "formation_end": "2022-12-30",
+  "formation_n": 166,
+  "groups": {
+    "G01": "房地产／建筑材料／建筑装饰／银行／非银金融",
+    "G02": "食品饮料／商贸零售／社会服务／美容护理",
+    "G03": "钢铁／煤炭／石油石化",
+    "G04": "电子／计算机／通信",
+    "G05": "纺织服饰／轻工制造／传媒",
+    "G06": "基础化工／有色金属",
+    "G07": "公用事业／环保",
+    "G08": "电力设备／汽车",
+    "G09": "国防军工／机械设备"
+  },
+  "member_count": 26,
+  "full_scope": [
+    {
+      "width": 1,
+      "scope": "all",
+      "n": 878,
+      "rank_swap_n": 743,
+      "rank_swap_pct": 84.62414578587699,
+      "two_sided_n": 300,
+      "two_sided_pct": 34.16856492027335,
+      "shares_confirm_n": 198,
+      "shares_confirm_pct": 22.55125284738041,
+      "absolute_opposite_n": 168,
+      "absolute_opposite_pct": 19.134396355353076,
+      "falling_swap_both_down_n": 109,
+      "falling_swap_both_down_pct": 12.414578587699317,
+      "shared_shock_swap_n": 73,
+      "shared_shock_swap_pct": 8.314350797266515,
+      "two_sided_pct_rank_swaps": 40.376850605652756,
+      "shares_confirm_pct_two_sided": 66.0
+    },
+    {
+      "width": 5,
+      "scope": "all",
+      "n": 173,
+      "rank_swap_n": 154,
+      "rank_swap_pct": 89.01734104046243,
+      "two_sided_n": 59,
+      "two_sided_pct": 34.104046242774565,
+      "shares_confirm_n": 25,
+      "shares_confirm_pct": 14.450867052023122,
+      "absolute_opposite_n": 38,
+      "absolute_opposite_pct": 21.965317919075144,
+      "falling_swap_both_down_n": 20,
+      "falling_swap_both_down_pct": 11.560693641618498,
+      "shared_shock_swap_n": 15,
+      "shared_shock_swap_pct": 8.670520231213873,
+      "two_sided_pct_rank_swaps": 38.311688311688314,
+      "shares_confirm_pct_two_sided": 42.3728813559322
+    }
+  ],
+  "null_summary_by_width": {
+    "1": {
+      "rank_swap_pct": {
+        "0.05": 82.80182232346242,
+        "0.5": 84.39635535307517,
+        "0.95": 85.87699316628702
+      },
+      "two_sided_pct": {
+        "0.05": 28.132118451025057,
+        "0.5": 30.410022779043278,
+        "0.95": 32.23234624145786
+      },
+      "two_sided_pct_rank_swaps": {
+        "0.05": 33.42488548225882,
+        "0.5": 35.924932975871315,
+        "0.95": 38.19657596954487
+      }
+    },
+    "5": {
+      "rank_swap_pct": {
+        "0.05": 80.92485549132948,
+        "0.5": 84.97109826589595,
+        "0.95": 88.4393063583815
+      },
+      "two_sided_pct": {
+        "0.05": 24.277456647398843,
+        "0.5": 28.901734104046245,
+        "0.95": 32.947976878612714
+      },
+      "two_sided_pct_rank_swaps": {
+        "0.05": 28.463709677419356,
+        "0.5": 34.0,
+        "0.95": 39.17068117068116
+      }
+    }
+  },
+  "sample_start": "2023-01-03",
+  "sample_end": "2026-08-20",
+  "null_seeds": {
+    "base": 20261124,
+    "draws_per_frequency": 399
+  }
+}

@@ -1,0 +1,48 @@
+本次分析输入 True True
+000300_XSHG_1m.parquet 1260960 2005-04-08 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+000852_XSHG_1m.parquet 706080 2014-10-17 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+000905_XSHG_1m.parquet 20880 2026-07-16 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801010_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801030_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801040_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801050_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801080_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801110_INDX_1m.parquet 197291 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801120_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801130_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801140_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801150_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801160_INDX_1m.parquet 197355 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801170_INDX_1m.parquet 197351 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801180_INDX_1m.parquet 197333 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801200_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801210_INDX_1m.parquet 197316 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801230_INDX_1m.parquet 197243 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801710_INDX_1m.parquet 197284 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801720_INDX_1m.parquet 197367 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801730_INDX_1m.parquet 744480 2014-02-21 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801740_INDX_1m.parquet 197305 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801750_INDX_1m.parquet 197374 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801760_INDX_1m.parquet 197366 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801770_INDX_1m.parquet 744480 2014-02-21 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801780_INDX_1m.parquet 197341 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801790_INDX_1m.parquet 744480 2014-02-21 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801880_INDX_1m.parquet 197424 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801890_INDX_1m.parquet 197415 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801950_INDX_1m.parquet 197301 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801960_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801970_INDX_1m.parquet 1275600 2005-01-04 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+801980_INDX_1m.parquet 197299 2023-07-03 09:31:00 2026-11-23 15:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+本次分析输入 True True
+000300_XSHG_daily.parquet 3 2026-07-16 00:00:00 2026-07-20 00:00:00 order_book_id,date,open,high,low,close,volume,total_turnover
+000852_XSHE.parquet 507 2024-10-11 00:00:00 2026-11-20 00:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+000852_XSHG_daily.parquet 3 2026-07-16 00:00:00 2026-07-20 00:00:00 order_book_id,date,open,high,low,close,volume,total_turnover
+000905_XSHE.parquet 507 2024-10-11 00:00:00 2026-11-20 00:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+000905_XSHG_daily.parquet 3 2026-07-16 00:00:00 2026-07-20 00:00:00 order_book_id,date,open,high,low,close,volume,total_turnover
+000985_XSHE.parquet 507 2024-10-11 00:00:00 2026-11-20 00:00:00 order_book_id,datetime,open,high,low,close,volume,total_turnover
+本次分析输入 True True
+directory entries ['comm_data', 'crypto_data', 'financial_data', 'stock_data', 'stock_open_tick', 'stock_tick', 'tick_data']
+potential taxonomy data []
+本次分析输入 True True
+directory entries ['consensus', 'events', 'financial', 'goldsun', 'index', 'industry', 'macro', 'market', 'rqdata_min', 'securities', 'tdx']
+potential taxonomy data ['index', 'industry']

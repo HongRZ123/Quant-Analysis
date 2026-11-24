@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>%%TITLE%%</title>
+<style>
+:root{--ink:#182a26;--muted:#51635b;--leaf:#174c3e;--line:#d9e0d8;--card:#fff;--field:#f4f6f1;--warm:#a44b2f;--negative:#416e9a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f6f7f3;color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif}
+a{color:var(--leaf);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+header{border-bottom:1px solid var(--line);background:#fbfcfa}
+.nav,.wrap{width:min(1230px,calc(100% - 56px));margin:auto}
+.nav{display:flex;align-items:center;gap:23px;min-height:67px;flex-wrap:wrap;padding:10px 0}
+.nav strong{margin-right:auto;letter-spacing:.02em}
+.nav a{color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav a:hover{color:var(--leaf);text-decoration:underline}
+.hero{padding:45px 0 29px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.055em;line-height:1.14;margin-bottom:12px}
+h2{font-size:clamp(24px,3.7vw,33px);letter-spacing:-.03em;margin-bottom:8px}
+h3{font-size:17px;margin:0 0 12px}
+p{margin-bottom:12px}
+section{scroll-margin-top:24px;padding:32px 0;border-top:1px solid var(--line)}
+.intro{color:var(--muted);max-width:790px}
+.hero .intro{margin-bottom:22px}
+.metrics{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+.metrics li{display:flex;align-items:baseline;gap:9px;padding:7px 12px;color:var(--muted);background:#eaf0e8;border-radius:6px}
+.metrics strong{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;margin:17px 0;padding:19px 21px}
+.figure{padding:12px;margin:17px 0}
+.figure img{display:block;width:100%;height:auto}
+.figure figcaption{padding:3px 8px 8px;color:var(--muted);font-size:13px}
+.controls{display:flex;align-items:end;gap:10px 17px;flex-wrap:wrap;margin:0 0 15px}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.swap{background:var(--field);border:1px solid #b6c4b9;border-radius:6px;padding:6px 9px}
+.swap:disabled{opacity:.45;cursor:default}
+select{background:#fff;border:1px solid #b6c4b9;border-radius:6px;max-width:min(330px,83vw);min-width:115px;padding:6px 27px 6px 8px}
+.tableWrap{overflow:auto;margin:0 -2px;padding:0 2px 4px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{text-align:left;vertical-align:top;padding:8px 9px;border-bottom:1px solid #e4e9e3}
+th{background:#edf2eb;color:#3c5047;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.number{text-align:right;white-space:nowrap}
+tr:hover td{background:#f6f8f3}
+.message,.caption{color:var(--muted);font-size:13px;margin:8px 0 0}
+.legend{color:var(--muted);font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 10px}
+.scale{height:8px;width:118px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(90deg,#416e9a,#fcfcfa 50%,#b6593c)}
+.matrix{width:auto;border-collapse:separate;border-spacing:0}
+.matrix th,.matrix td{padding:0;text-align:center;border:0;height:23px;min-width:22px;margin:0}
+.matrix th{background:#f4f6f1;font-size:11px}
+.matrix th:first-child{position:sticky;left:0;z-index:1;padding:2px 8px;text-align:left;min-width:98px}
+.matrix button{display:block;width:100%;height:23px;border:1px solid transparent;border-radius:0;background:var(--paint);min-width:22px}
+.matrix button:hover,.matrix button:focus-visible{border-color:#142a31;outline:none}
+.matrix [aria-pressed="true"]{box-shadow:inset 0 0 0 2px #182a26}
+.jump{border:0;background:none;color:var(--leaf);padding:0;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.matrix .diagonal{background:#e6eae5}
+.split{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:17px}
+.split .card{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips button{padding:4px 7px;border-radius:5px;border:1px solid #cad7cb;background:#f3f6f1;font-size:13px}
+.chips button:hover{border-color:var(--leaf)}
+.links{display:flex;flex-wrap:wrap;gap:7px 19px;padding-left:0;list-style:none;margin:6px 0 0}
+.sectionLinks{margin-top:9px}
+#industryControls{position:relative}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:18px 0 32px}
+.hidden,[hidden]{display:none!important}
+@media(max-width:780px){.wrap,.nav{width:calc(100% - 28px)}.nav{gap:10px 16px}.nav strong{width:100%;margin:0}.hero{padding-top:30px}.split{grid-template-columns:1fr}.card{padding:13px;margin:13px 0}section{padding:24px 0}th,td{padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav" aria-label="图谱入口">
+  <strong>板块关系图谱</strong>
+  <a href="#market">市场</a><a href="#groups">群组</a><a href="#industry">行业</a><a href="#evidence">证据与方法</a>
+</nav>
+</header>
+<main class="wrap">
+<div class="hero">
+  <h1>%%TITLE%%</h1>
+  <p class="intro">先沿时间轴观察市场共振与分化，再从群组展开行业对。价格主样本、价量共同样本和基准差异均可回查原表。</p>
+  <ul id="headline" class="metrics" aria-label="可用样本"></ul>
+</div>
+<section id="market" aria-labelledby="marketTitle">
+  <h2 id="marketTitle">市场共振与分化</h2>
+  <p class="intro">同时看宽基、行业涨跌广度、收益离散度和行业间相关。结合这些读数区分普涨普跌、行业背离和少数行业主导。</p>
+  <div id="marketVisual"></div>
+  <div class="card">
+    <h3>价格主样本与价量共同样本</h3>
+    <div id="sampleCompare"></div>
+  </div>
+  <div class="card">
+    <h3>时期、状态与尺度</h3>
+    <div id="sliceControls" class="controls"></div>
+    <div id="sliceTable"></div>
+  </div>
+  <div class="card" id="marketCaseCard">
+    <h3>可回查的市场与群组日期</h3>
+    <div id="marketDates"></div>
+    <div id="marketCases"></div>
+    <ul class="links sectionLinks"><li><a href="#groups">进入行业关系矩阵</a></li></ul>
+  </div>
+</section>
+<section id="groups" aria-labelledby="groupTitle">
+  <h2 id="groupTitle">群组与同期关系</h2>
+  <p class="intro">切换时期、收益口径与尺度。点击一个行业对可打开行业明细。群组成员与变动基于共同样本，配对基准对照随行业对结果单列。</p>
+  <div class="card" id="matrixCard">
+    <h3>行业对矩阵</h3>
+    <div id="matrixControls" class="controls"></div>
+    <p class="legend"><span>−1</span><span class="scale" aria-hidden="true"></span><span>+1</span><span>中点为 0；空格为缺项</span></p>
+    <div id="matrixContainer"></div>
+    <p id="matrixSelection" class="caption" aria-live="polite"></p>
+  </div>
+  <div id="groupVisual"></div>
+  <div class="split">
+    <div class="card">
+      <h3>各期群组成员</h3>
+      <div id="groupControls" class="controls"></div>
+      <div id="groupMembers"></div>
+    </div>
+    <div class="card">
+      <h3>成员关系变动</h3>
+      <div id="groupChanges"></div>
+    </div>
+  </div>
+</section>
+<section id="industry" aria-labelledby="industryTitle">
+  <h2 id="industryTitle">行业与行业对</h2>
+  <p class="intro">先读行业自身的分布和波动，再查它与另一行业的同期共振与随后变化。切换行业对可比较相同收益或成交背景下的结果。</p>
+  <div class="card" id="industryControls">
+    <div id="industryFilters" class="controls"></div>
+    <div id="industryDescription"></div>
+  </div>
+  <div class="card" id="industryPairCard">
+    <h3>同期关系与基准对照</h3>
+    <p id="industryContext" class="caption" aria-live="polite"></p>
+    <div id="industryPairs"></div>
+    <div id="benchmarkView"></div>
+    <div id="benchmarkDates"></div>
+    <ul class="links sectionLinks"><li><a href="#groups">回到行业关系矩阵</a></li><li><a href="#market">回到市场时期</a></li></ul>
+  </div>
+  <div class="card">
+    <h3>价量条件对照</h3>
+    <div id="amountVisual"></div>
+    <div id="amountOverview"></div>
+    <div id="amountControls" class="controls"></div>
+    <div id="amountConditions"></div>
+    <div id="amountCases"></div>
+  </div>
+  <div class="card">
+    <h3>自身延续、强弱尺度与先后关系</h3>
+    <div id="industryLags"></div>
+    <div id="strengthCases"></div>
+    <div id="rankSummary"></div>
+  </div>
+</section>
+<section id="evidence" aria-labelledby="evidenceTitle">
+  <h2 id="evidenceTitle">证据与方法</h2>
+  <p class="intro">页面内的筛选器用于交叉查阅。全量结果、分期和状态切片以源表为准。</p>
+  <div id="sourceIndex"></div>
+</section>
+</main>
+<footer><div class="wrap">成交额与份额用于描述交易活动和分布。统计关系用于说明样本内的市场结构。</div></footer>
+<noscript><div class="wrap"><p>启用 JavaScript 可使用本页的离线筛选及索引。聚合 CSV 在同目录的 evidence 文件夹中。</p></div></noscript>
+<script type="application/json" id="atlasData">%%PAYLOAD%%</script>
+<script>
+"use strict";
+
+const data = JSON.parse(document.getElementById("atlasData").textContent);
+const id = name => document.getElementById(name);
+const sectors = data.sectors;
+const all = "全部";
+const fields = {
+  date:"日期",date_start:"开始日期",date_end:"终止日期",kind:"类型",detail:"说明",description:"说明",period:"时期",period_from:"前期",period_to:"后期",
+  first:"起点",last:"终点",n_raw:"原始收益日期数",n_residual:"调整后日期数",sample:"样本",
+  raw_median_pair_corr:"原始相关中位数",adjusted_median_pair_corr:"调整后相关中位数",
+  group_a_participation:"群组 A 参与比例",group_b_participation:"群组 B 参与比例",top_industries:"涉及行业",
+  within_mean_corr:"组内平均相关",outside_mean_corr:"组外平均相关",cut:"相关分组切点",
+  broad_return:"宽基收益",benchmark:"宽基收益",positive_industries:"上涨行业数",strongest_industry:"最强行业",
+  strongest_raw:"最强行业收益",weakest_industry:"最弱行业",weakest_raw:"最弱行业收益",
+  top3_concentration_share:"前三行业偏差占比",relative_31_total_amount:"行业合计成交额倍数",
+  within_industry_iqr:"行业收益四分位距",case:"案例",
+  i:"行业 A",j:"行业 B",state:"市场状态",corr_raw:"原始相关",corr_000985:"中证全指调整",
+  corr_000300:"沪深 300 调整",corr_000852:"中证 1000 调整",corr_peer_excluded:"剔除双方的行业等权调整",
+  corr_000985_ex_top5_pair_days:"剔除五个影响日后",tail_n:"尾部对照日数",
+  both_high_rate:"共强频率",both_high_independent_rate:"共强独立基线",
+  both_low_rate:"共弱频率",both_low_independent_rate:"共弱独立基线",opposite_rate:"背离频率",
+  opposite_independent_rate:"背离独立基线",raw_i:"A 原始收益",raw_j:"B 原始收益",adj_i:"A 调整后收益",
+  adj_j:"B 调整后收益",market:"宽基收益",centered_std_cross_product:"对相关的标准化贡献",
+  horizon:"尺度／期限",horizon_days:"非重叠交易日数",basis:"口径",metric:"指标",slice_type:"切片类型",slice:"切片",
+  pair_n:"行业对数",median_abs_price_bps:"收益差绝对值中位数 bp",
+  same_sign_price_bps_pct:"前后段收益差同号比例 %",
+  median_abs_win_b_pp:"走强率差绝对值中位数 pp",same_sign_win_b_pp_pct:"前后段走强率差同号比例 %",
+  n:"样本数",n_high:"对照组数",n_low:"参照组数",n_early:"前段样本数",n_late:"后段样本数",
+  code:"代码",name:"行业",code_a:"行业 A",code_b:"行业 B",sector_a:"行业 A",sector_b:"行业 B",
+  group_id:"群组",group_size:"成员数",anchor_group:"对应群组",members:"成员",group_a:"群组 A",group_b:"群组 B",
+  raw_median_corr:"原始相关中位数",adjusted_median_corr:"调整后相关中位数",adjusted_negative_share:"调整后负相关占比",
+  raw_iqr:"原始收益四分位距",adjusted_iqr:"调整后四分位距",
+  pair_jaccard:"群组关系重叠度",n_pairs_prior:"前期同组对数",n_pairs_current:"后期同组对数",
+  correlation:"相关系数",corr:"相关系数",raw_corr:"原始相关",partial_corr:"条件相关",
+  early_partial_corr:"前段条件相关",late_partial_corr:"后段条件相关",reverse_partial_corr:"反向条件相关",
+  origin:"起点行业",origin_name:"起点行业",target:"目标行业",target_name:"目标行业",
+  mean_pct:"均值 %",median_pct:"中位数 %",vol_pct:"波动 %",q05_pct:"第 5 分位 %",q95_pct:"第 95 分位 %",
+  up_market_n:"涨市天数",down_market_n:"跌市天数",up_market_mean_pct:"涨市均值 %",
+  down_market_mean_pct:"跌市均值 %",prior_high_vol_vol_pct:"此前高波动日波动 %",
+  prior_other_vol_vol_pct:"其余日期波动 %",
+  random_equal_pct:"均等基线 %",random_empirical_pct:"经验基线 %",top_remain_pct:"领先组留存率 %",
+  top_to_bottom_pct:"领先组转入落后率 %",n_intervals:"区间数",jaccard_mean:"席位重叠度",
+  larger_name:"实际超额较大行业",rarer_name:"自身异常较高行业",
+  larger_excess_pp:"较大超额 pp",rarer_excess_pp:"另一超额 pp",larger_history_pct:"前者自身分位",
+  rarer_history_pct:"后者自身分位",
+  source_code:"起点行业",target_code:"对照行业",comparison:"条件对照",condition:"条件方向",segment:"时间／市场状态",
+  matched_cells:"匹配层数",price_B_high_bps:"B 条件组收益 bp",price_B_low_bps:"B 参照组收益 bp",
+  price_B_diff_bps:"B 收益差 bp",win_B_diff_pp:"B 走强率差 pp",activity_B_diff:"B 活跃度差"
+};
+
+const terms = {
+  raw:"原始收益",adjusted:"市场调整",market_adjusted:"市场调整",residual:"市场调整",
+  original:"原始收益",all:"全样本",full:"全样本",all_matched:"共同样本",
+  price:"价格主样本",price_amount:"价量共同样本",amount:"价量共同样本",
+  joint_fields_no_feature_warmup:"价量共同字段样本",joint_fixed_condition_origins:"价量条件分析共同起点",
+  market_up_active:"此前趋势向上、全体成交活跃",market_up_quiet:"此前趋势向上、全体成交较静",
+  market_down_active:"此前趋势向下、全体成交活跃",market_down_quiet:"此前趋势向下、全体成交较静",
+  main_and_alt_matched:"主基准与替代基准共同日期",adjusted_000300:"沪深 300 调整",
+  adjusted_excluding_both:"剔除双方的行业等权调整",uptrend_t1:"此前趋势向上",downtrend_t1:"此前趋势向下",
+  high_vol_t1:"此前高波动",low_vol_t1:"此前较低波动",high:"高波动",normal:"常态波动",
+  source_price_up:"来源行业上涨",source_price_down:"来源行业下跌",
+  match_activity_and_price_magnitude:"匹配成交强度及价格幅度",
+  market_shock:"市场冲击",group_reversal:"群组集体反向",group_substitution:"组间强弱交换",
+  day:"日",daily:"日",week:"周",weekly:"周",monthly:"月",month:"月",
+  daily_1:"下一交易日",daily_2:"第 2 个交易日",daily_5:"第 5 个交易日",
+  daily_10:"第 10 个交易日",cumulative_5:"未来五日累计",
+  own_amount:"自身成交异常",share_change:"成交份额变化",
+  activity_given_price:"给定价格／比较成交",price_given_activity:"给定成交／比较价格",
+  early:"前段",late:"后段",up:"上涨／正值",down:"下跌／负值"
+};
+
+const tables = {};
+for (const [key, table] of Object.entries(data.tables)) {
+  tables[key] = {
+    ...table,
+    values: table.rows.map(values => Object.fromEntries(table.columns.map((column, i) => [column, values[i]])))
+  };
+}
+
+function add(parent, tag, content, className) {
+  const el = document.createElement(tag);
+  if (content !== undefined && content !== null) el.textContent = content;
+  if (className) el.className = className;
+  parent.append(el);
+  return el;
+}
+
+function link(parent, url, title) {
+  const anchor = add(parent, "a", title);
+  anchor.href = url;
+  return anchor;
+}
+
+function message(parent, text) {
+  add(parent, "p", text, "message");
+}
+
+const ratios = new Set(["adjusted_negative_share","broad_return","benchmark","raw_iqr","adjusted_iqr",
+  "strongest_raw","weakest_raw","group_a_participation","group_b_participation","top3_concentration_share",
+  "within_industry_iqr","raw_i","raw_j","market","adj_i","adj_j","both_high_rate","both_high_independent_rate",
+  "both_low_rate","both_low_independent_rate","opposite_rate","opposite_independent_rate"]);
+const percent = new Intl.NumberFormat("zh-CN", {style:"percent", maximumFractionDigits:2});
+
+function fmt(value, column = "") {
+  if (value === null || value === undefined) return "—";
+  if (["code", "code_a", "code_b", "sector_a", "sector_b", "origin", "target", "source_code", "target_code", "i", "j"].includes(column)) {
+    return sectors[String(value)] || String(value);
+  }
+  if (["basis", "case", "comparison", "condition", "horizon", "kind", "metric", "period", "sample", "segment", "slice", "slice_type", "state"].includes(column)) {
+    return terms[String(value)] || String(value);
+  }
+  if (typeof value === "number") {
+    if (ratios.has(column)) return percent.format(value);
+    if (Number.isInteger(value)) return new Intl.NumberFormat("zh-CN").format(value);
+    return new Intl.NumberFormat("zh-CN", {
+      maximumFractionDigits: Math.abs(value) < .01 ? 4 : 3
+    }).format(value);
+  }
+  return terms[value] || value;
+}
+
+function restrictColumns(columns, preferred) {
+  const listed = preferred.filter(column => columns.includes(column));
+  return listed.length ? listed : columns.slice(0, 14);
+}
+
+function sourceCaption(parent, table, shown, available) {
+  const line = add(parent, "p", undefined, "caption");
+  let scope = "";
+  if (shown < available) scope = "显示 " + shown + " 条，当前筛选有 " + available + " 条。";
+  if (table.values.length < table.total) scope += "分段与市场状态的全量切片见源表。";
+  if (scope) line.append(document.createTextNode(scope + " "));
+  link(line, table.path, "打开源表（" + table.total.toLocaleString("zh-CN") + " 条）");
+}
+
+function paintTable(parent, key, preferred, rows, limit = 16, jump) {
+  parent.replaceChildren();
+  const table = tables[key];
+  if (!table) {
+    message(parent, "当前交付无可用表。");
+    return;
+  }
+  const values = rows ?? table.values;
+  if (!values.length) {
+    message(parent, "当前条件下无可用记录。");
+    sourceCaption(parent, table, 0, 0);
+    return;
+  }
+  const columns = restrictColumns(table.columns, preferred);
+  const frame = add(parent, "div", undefined, "tableWrap");
+  const element = add(frame, "table");
+  const header = add(add(element, "thead"), "tr");
+  for (const column of columns) {
+    const cell = add(header, "th", fields[column] || column);
+    cell.scope = "col";
+    cell.title = column;
+  }
+  if (jump) add(header,"th","关系矩阵").scope = "col";
+  const body = add(element, "tbody");
+  for (const row of values.slice(0, limit)) {
+    const tr = add(body, "tr");
+    for (const column of columns) {
+      const value = row[column];
+      add(tr, "td", fmt(value, column), typeof value === "number" ? "number" : undefined);
+    }
+    if (jump) {
+      const cell = add(tr,"td");
+      if (String(row.correlation_reported).toLowerCase() !== "false") {
+        const button = add(cell,"button","打开矩阵","jump");
+        button.addEventListener("click", () => jump(row));
+      }
+    }
+  }
+  sourceCaption(parent, table, Math.min(limit, values.length), values.length);
+}
+
+function unique(values, field) {
+  return [...new Set(values.map(row => row[field]).filter(value => value !== undefined && value !== null).map(String))];
+}
+
+function offer(parent, label, choices, options = {}) {
+  const field = add(parent, "label", label);
+  const select = add(field, "select");
+  for (const value of choices) {
+    const option = add(select, "option", options.label ? options.label(value) : terms[value] || value);
+    option.value = value;
+  }
+  select.value = choices.includes(options.initial) ? options.initial : choices[0] || "";
+  select.disabled = choices.length < 2;
+  return select;
+}
+
+function filterRows(rows, controlEntries) {
+  return rows.filter(row => controlEntries.every(([field, control]) =>
+    control.value === all || String(row[field] ?? "") === control.value
+  ));
+}
+
+function plot(target, key) {
+  const spec = data.plots[key];
+  if (!spec) return;
+  const figure = add(target, "figure", undefined, "card figure");
+  const anchor = link(figure, spec.path);
+  const img = add(anchor, "img");
+  img.src = spec.path;
+  img.alt = spec.label;
+  img.loading = "lazy";
+  add(figure, "figcaption", spec.label);
+}
+
+function overview() {
+  const metrics = id("headline");
+  if (Object.keys(sectors).length) {
+    const node = add(metrics, "li");
+    add(node, "strong", Object.keys(sectors).length);
+    add(node, "span", "个申万一级行业");
+  }
+  if (tables.market && tables.market.values.length) {
+    const dated = tables.market.values.filter(row => typeof row.broad_return === "number" && row.price_n > 0)
+      .map(row => row.date).filter(Boolean).sort();
+    if (dated.length) {
+      const dates = add(metrics, "li");
+      add(dates, "strong", dated[0] + " 至 " + dated.at(-1));
+      add(dates, "span", "价格结果");
+      const count = add(metrics, "li");
+      add(count, "strong", new Set(dated).size.toLocaleString("zh-CN"));
+      add(count, "span", "共同有效日");
+    }
+  }
+  if (data.links.report) {
+    const item = add(metrics, "li");
+    link(item, data.links.report, "打开图文报告");
+  }
+  plot(id("marketVisual"), "market");
+  plot(id("groupVisual"), "groups");
+  plot(id("amountVisual"), "amount");
+  paintTable(id("sampleCompare"), "sampleCompare", ["sample","first","last","n_raw","raw_median_pair_corr",
+    "n_residual","adjusted_median_pair_corr"], undefined, 8);
+  paintTable(id("amountOverview"), "amountOverview", ["metric","comparison","condition","horizon","pair_n",
+    "median_abs_price_bps","same_sign_price_bps_pct","median_abs_win_b_pp","same_sign_win_b_pp_pct"], undefined, 12);
+  const slice = tables.slices;
+  const entries = [];
+  if (slice) {
+    for (const [field, label] of [["slice_type", "切片"], ["horizon_days", "交易日数"], ["sample", "样本"]]) {
+      const values = unique(slice.values, field);
+      if (values.length > 1) entries.push([field, offer(id("sliceControls"), label, [all, ...values])]);
+    }
+  }
+  const draw = () => paintTable(id("sliceTable"), "slices", [
+    "sample", "slice_type", "slice", "horizon_days", "n", "date_start", "date_end", "raw_median_corr", "adjusted_median_corr",
+    "raw_corr_median", "adjusted_corr_median", "adjusted_negative_share", "median_corr", "negative_share"
+  ], slice ? filterRows(slice.values, entries) : undefined, 23, jumpToMatrix);
+  for (const [, select] of entries) select.addEventListener("change", draw);
+  draw();
+  paintTable(id("marketDates"), "marketDates", ["case","date","benchmark","positive_industries","within_industry_iqr",
+    "top3_concentration_share","relative_31_total_amount","strongest_industry","strongest_raw","weakest_industry","weakest_raw"], undefined, 10);
+  paintTable(id("marketCases"), "structureCases", ["kind","date","date_start","description","group_a","group_b",
+    "broad_return","group_a_participation","group_b_participation","top_industries"], undefined, 12);
+}
+
+function pairCodes(row) {
+  return [
+    String(row.code_a ?? row.sector_a ?? row.origin ?? row.source_code ?? row.i ?? ""),
+    String(row.code_b ?? row.sector_b ?? row.target ?? row.target_code ?? row.j ?? "")
+  ];
+}
+
+function pairMatches(row, a, b, directed = false) {
+  const [left, right] = pairCodes(row);
+  if (directed) return left === a && right === b;
+  return (left === a && right === b) || (left === b && right === a);
+}
+
+let matrixFilters;
+let redrawMatrix;
+
+function jumpToMatrix(row) {
+  if (!matrixFilters || !redrawMatrix) return;
+  for (const [field, select] of matrixFilters) {
+    const suggested = String(row[field] ?? "adjusted");
+    if ([...select.options].some(option => option.value === suggested)) select.value = suggested;
+  }
+  redrawMatrix();
+  location.hash = "groups";
+  id("matrixCard").scrollIntoView({block:"start"});
+}
+
+function matrixPaint() {
+  const pairs = tables.pairs;
+  if (!pairs || !pairs.values.length || !Object.keys(sectors).length) {
+    plot(id("matrixContainer"), "matrix");
+    if (!data.plots.matrix) message(id("matrixContainer"), "当前交付无可用行业对关系。");
+    return;
+  }
+  const eligiblePairs = pairs.values.filter(row => row.basis !== "adjusted_excluding_both");
+  const entries = [];
+  for (const [field, label, initial] of [
+    ["slice", "时期／状态", "all"], ["basis", "收益口径", "adjusted"], ["horizon_days", "交易日数", "1"]
+  ]) {
+    const values = unique(eligiblePairs, field);
+    if (values.length > 1) entries.push([field, offer(id("matrixControls"), label, values, {initial})]);
+  }
+  const codes = Object.keys(sectors);
+  const selection = id("matrixSelection");
+  const draw = () => {
+    const parent = id("matrixContainer");
+    parent.replaceChildren();
+    const subset = filterRows(eligiblePairs, entries);
+    const correlations = new Map();
+    for (const row of subset) {
+      const [a, b] = pairCodes(row);
+      correlations.set(a + "." + b, row);
+      correlations.set(b + "." + a, row);
+    }
+    const table = add(add(parent,"div",undefined,"tableWrap"), "table", undefined, "matrix");
+    table.setAttribute("aria-label", "行业同期相关矩阵");
+    const header = add(add(table, "thead"), "tr");
+    add(header, "th", "行业");
+    for (const [i, code] of codes.entries()) {
+      const heading = add(header, "th", String(i + 1));
+      heading.title = i + 1 + " · " + sectors[code];
+      heading.scope = "col";
+    }
+    const tableBody = add(table, "tbody");
+    let first = true;
+    const cells = new Map();
+    for (const [i, code] of codes.entries()) {
+      const tr = add(tableBody, "tr");
+      const heading = add(tr, "th", (i + 1) + " " + sectors[code]);
+      heading.scope = "row";
+      for (const [j, peer] of codes.entries()) {
+        const td = add(tr, "td");
+        if (code === peer) {
+          td.className = "diagonal";
+          continue;
+        }
+        const row = correlations.get(code + "." + peer);
+        const coef = row?.correlation ?? row?.corr ?? row?.pearson;
+        if (typeof coef !== "number") continue;
+        const b = add(td, "button");
+        cells.set(i + "." + j, b);
+        b.tabIndex = first ? 0 : -1;
+        first = false;
+        const color = coef < 0 ? [65,110,154] : [182,89,60];
+        const intensity = 0.10 + Math.min(1, Math.abs(coef)) * .83;
+        b.style.setProperty("--paint", "rgba(" + color.join(",") + "," + intensity + ")");
+        const summary = sectors[code] + " × " + sectors[peer] + "：相关 " + fmt(coef) + "，有效样本 " + fmt(row.n);
+        b.title = summary;
+        b.setAttribute("aria-label", summary);
+        b.setAttribute("aria-pressed", "false");
+        const highlight = () => { selection.textContent = summary; };
+        b.addEventListener("focus", highlight);
+        b.addEventListener("pointerenter", highlight);
+        b.addEventListener("keydown", event => {
+          const steps = {ArrowUp:[-1,0], ArrowDown:[1,0], ArrowLeft:[0,-1], ArrowRight:[0,1]};
+          if (!steps[event.key]) return;
+          event.preventDefault();
+          const [dy, dx] = steps[event.key];
+          let y = i + dy, x = j + dx;
+          while (y >= 0 && x >= 0 && y < codes.length && x < codes.length) {
+            const next = cells.get(y + "." + x);
+            if (next) {
+              for (const cell of cells.values()) cell.tabIndex = -1;
+              next.tabIndex = 0;
+              next.focus();
+              return;
+            }
+            y += dy;
+            x += dx;
+          }
+        });
+        b.addEventListener("click", () => {
+          for (const cell of cells.values()) cell.setAttribute("aria-pressed", "false");
+          b.setAttribute("aria-pressed", "true");
+          openIndustry(code, peer, row);
+        });
+      }
+    }
+    selection.textContent = subset.length ? "选择单元格可查看相关系数、样本数和行业对明细。" : "所选口径组合无可用行业对。";
+    sourceCaption(parent, pairs, subset.length, subset.length);
+  };
+  matrixFilters = entries;
+  redrawMatrix = draw;
+  for (const [, select] of entries) select.addEventListener("change", draw);
+  draw();
+}
+
+function groupPaint() {
+  const groups = tables.groups;
+  const changes = tables.changes;
+  if (!groups || !groups.values.length) {
+    message(id("groupMembers"), "当前交付无可用群组成员表。");
+    return;
+  }
+  const choices = [];
+  for (const [field, label, initial] of [["period","时期","all"],["basis","构组口径","adjusted"],["cut","分组切点","0.35"]]) {
+    const values = unique(groups.values, field);
+    if (values.length) choices.push([field, offer(id("groupControls"), label, values, {initial})]);
+  }
+  const draw = () => {
+    const area = id("groupMembers");
+    area.replaceChildren();
+    const rows = filterRows(groups.values, choices);
+    const memberships = new Map();
+    for (const row of rows) {
+      const group = row.group_id ?? row.group ?? row.cluster ?? "归属未确定";
+      if (!memberships.has(group)) memberships.set(group, []);
+      memberships.get(group).push(row);
+    }
+    for (const [key, members] of memberships) {
+      add(area, "p", "群组 " + key + " · " + members.length + " 个行业", "caption");
+      const chips = add(area, "div", undefined, "chips");
+      for (const row of members) {
+        const code = String(row.code ?? row.sector ?? "");
+        const button = add(chips, "button", row.name || sectors[code] || code);
+        button.disabled = !code;
+        button.addEventListener("click", () => openIndustry(code, undefined, row));
+      }
+    }
+    if (!rows.length) message(area, "当前选择无群组成员。");
+    sourceCaption(area, groups, rows.length, rows.length);
+    const diagnostics = tables.groupDiagnostics;
+    if (diagnostics) {
+      add(area, "h3", "组内外相关", "sectionLinks");
+      paintTable(add(area,"div"), "groupDiagnostics", ["group_id","group_size","n","within_mean_corr","outside_mean_corr"],
+        filterRows(diagnostics.values, choices), 18);
+    }
+    const period = choices.find(([field]) => field === "period")?.[1].value;
+    const basis = choices.find(([field]) => field === "basis")?.[1].value;
+    const comparison = changes?.values.filter(row => (!basis || row.basis === undefined || String(row.basis) === basis)
+      && (!period || period === "all" || [row.period_to,row.period_from].map(String).includes(period)));
+    paintTable(id("groupChanges"), "changes", ["period_from", "period_to", "period", "basis",
+      "n_pairs_prior", "n_pairs_current", "pair_jaccard", "co_membership_jaccard", "n_changed"], comparison, 12);
+  };
+  for (const [, select] of choices) select.addEventListener("change", draw);
+  draw();
+}
+
+let industrySelect;
+let peerSelect;
+let industryRedraw;
+let pairContext;
+
+function openIndustry(code, peer, context) {
+  if (!industrySelect || !industryRedraw || !(code in sectors)) return;
+  industrySelect.value = code;
+  peerSelect.value = peer && peer in sectors ? peer : all;
+  pairContext = context;
+  industryRedraw();
+  location.hash = "industry";
+  (peer ? id("industryPairCard") : id("industryControls")).scrollIntoView({block:"start"});
+  (peer ? peerSelect : industrySelect).focus({preventScroll:true});
+}
+
+function industryPaint() {
+  const sectorCodes = Object.keys(sectors);
+  const labels = value => value === all ? value : sectors[value] + " · " + value;
+  industrySelect = offer(id("industryFilters"), "行业", [all, ...sectorCodes], {label:labels});
+  peerSelect = offer(id("industryFilters"), "对照行业", [all, ...sectorCodes], {label:labels});
+  const swap = add(id("industryFilters"), "button", "交换方向", "swap");
+  swap.type = "button";
+  swap.addEventListener("click", () => {
+    [industrySelect.value, peerSelect.value] = [peerSelect.value, industrySelect.value];
+    industryRedraw();
+  });
+  const controls = [];
+  const conditions = tables.conditions;
+  if (conditions) {
+    for (const [field, label] of [["segment","状态／时期"],["metric","成交口径"],["comparison","对照方式"],["horizon","随后期限"]]) {
+      const choices = unique(conditions.values, field);
+      const renderLabel = value => field === "horizon" ? ({0:"同日",1:"下一交易日"}[value] || value) : (terms[value] || value);
+      if (choices.length > 1) {
+        const options = field === "segment" ? choices : [all, ...choices];
+        controls.push([field, offer(id("amountControls"), label, options, {label:renderLabel,initial:field === "segment" ? "all" : all})]);
+      }
+    }
+  }
+  const chosenRow = (row, code) => Object.entries(row).some(([key, value]) =>
+    ["code","code_a","code_b","sector_a","sector_b","source_code","target_code","larger_code","rarer_code","origin","target","i","j"].includes(key) && String(value) === code
+  );
+  const draw = () => {
+    const selected = industrySelect.value;
+    let peer = peerSelect.value;
+    if (peer === selected) {
+      peerSelect.value = all;
+      peer = all;
+    }
+    const hasIndustry = selected !== all;
+    const hasPair = hasIndustry && peer !== all;
+    swap.disabled = !hasPair;
+    const pairFilter = (key, directed = false) => tables[key]?.values.filter(row =>
+      hasPair ? pairMatches(row, selected, peer, directed) : hasIndustry && chosenRow(row, selected));
+    const metrics = tables.industry?.values.filter(row => !hasIndustry || String(row.code) === selected);
+    paintTable(id("industryDescription"), "industry", ["code","name","n","mean_pct","median_pct","vol_pct","q05_pct","q95_pct",
+      "up_market_mean_pct","down_market_mean_pct","prior_high_vol_vol_pct","prior_other_vol_vol_pct"], metrics, hasIndustry ? 10 : 35);
+    const contextDisplay = id("industryContext");
+    contextDisplay.textContent = pairContext ?
+      "来自 " + fmt(pairContext.slice ?? pairContext.period,"slice") + " · " + fmt(pairContext.basis,"basis") +
+      (pairContext.horizon_days ? " · " + pairContext.horizon_days + " 个交易日" : "") : "";
+    if (hasPair) {
+      const paired = pairFilter("pairs") || [];
+      const focus = paired.filter(row => row.slice === pairContext?.slice && row.horizon_days === pairContext?.horizon_days);
+      const full = paired.filter(row => row.slice === "all" || row.slice === "main_and_alt_matched");
+      paintTable(id("industryPairs"), "pairs", ["slice","horizon_days","basis","correlation","corr","n"],
+        [...new Set([...focus,...full])], 22);
+      const benchmark = id("benchmarkView");
+      benchmark.replaceChildren();
+      add(benchmark, "h3", "同样本更换基准与尾部共振", "sectionLinks");
+      paintTable(add(benchmark,"div"), "pairBench", ["state","n","corr_raw","corr_000985","corr_000300","corr_000852",
+        "corr_peer_excluded","corr_000985_ex_top5_pair_days","tail_n","both_high_rate","both_high_independent_rate",
+        "both_low_rate","both_low_independent_rate","opposite_rate","opposite_independent_rate"], pairFilter("pairBench"), 12);
+      const dates = id("benchmarkDates");
+      dates.replaceChildren();
+      add(dates, "h3", "可能驱动相关的日期", "sectionLinks");
+      paintTable(add(dates,"div"), "pairDates", ["date","centered_std_cross_product","raw_i","raw_j","market","adj_i","adj_j"],
+        pairFilter("pairDates"), 12);
+    } else {
+      const area = id("industryPairs");
+      area.replaceChildren();
+      id("benchmarkView").replaceChildren();
+      id("benchmarkDates").replaceChildren();
+      message(area, "请选择两个行业，或从行业关系矩阵打开一对行业。");
+      if (tables.pairs) sourceCaption(area, tables.pairs, 0, 0);
+    }
+    if (hasPair) {
+      const priced = filterRows(pairFilter("conditions", true) || [], controls);
+      paintTable(id("amountConditions"), "conditions", ["source_code","target_code","metric","comparison","condition","segment",
+        "horizon","n_high","n_low","matched_cells","price_B_high_bps","price_B_low_bps",
+        "price_B_diff_bps","win_B_diff_pp","activity_B_diff"], priced, 16);
+      const matched = pairFilter("amountCases");
+      if (matched?.length) paintTable(id("amountCases"), "amountCases", ["source_code","target_code","metric","comparison","condition",
+        "segment","horizon","n_high","n_low","price_B_diff_bps","win_B_diff_pp","activity_B_diff"], matched, 10);
+      else id("amountCases").replaceChildren();
+      paintTable(id("industryLags"), "lags", ["origin","target","horizon","n","n_early","n_late","raw_corr","partial_corr",
+        "early_partial_corr","late_partial_corr","reverse_partial_corr"], pairFilter("lags"), 20);
+    } else {
+      for (const [target, key, instructions] of [
+        ["amountConditions", "conditions", "选择两个行业可查看双向条件对照（顺序以选择为准）。"],
+        ["industryLags", "lags", "选择两个行业可查看正反方向及前后分段口径。"]
+      ]) {
+        const area = id(target);
+        area.replaceChildren();
+        message(area, instructions);
+        if (tables[key]) sourceCaption(area, tables[key], 0, 0);
+      }
+      id("amountCases").replaceChildren();
+    }
+    paintTable(id("strengthCases"), "strengthCases", ["horizon","date","larger_name","larger_excess_pp","larger_history_pct",
+      "rarer_name","rarer_excess_pp","rarer_history_pct"],
+      hasIndustry ? tables.strengthCases?.values.filter(row => chosenRow(row, selected)) : undefined, 12);
+    paintTable(id("rankSummary"), "rank", ["horizon","period","n_intervals","top_k","top_remain_pct","top_to_bottom_pct",
+      "random_equal_pct","random_empirical_pct","jaccard_mean"], undefined, 12);
+  };
+  industryRedraw = draw;
+  const redrawNewPair = () => {
+    pairContext = undefined;
+    draw();
+  };
+  industrySelect.addEventListener("change", redrawNewPair);
+  peerSelect.addEventListener("change", redrawNewPair);
+  for (const [, select] of controls) select.addEventListener("change", draw);
+  draw();
+}
+
+function evidence() {
+  const area = id("sourceIndex");
+  const datasets = Object.values(tables);
+  if (!datasets.length && !data.links.extra.length) message(area, "当前交付无可用源表。");
+  if (data.links.report) {
+    const block = add(area, "p");
+    link(block, data.links.report, "完整图文报告与口径说明");
+  }
+  if (datasets.length) {
+    const list = add(area, "ul", undefined, "links");
+    for (const table of datasets) link(add(list, "li"), table.path, table.label + "（" + table.total.toLocaleString("zh-CN") + "）");
+  }
+  if (data.links.extra.length) {
+    add(area, "h3", "其他聚合证据", "sectionLinks");
+    const list = add(area, "ul", undefined, "links");
+    for (const path of data.links.extra) link(add(list, "li"), path, path.split("/").at(-1));
+  }
+  const figs = [...Object.values(data.plots), ...data.links.figures.map(path => ({path,label:path.split("/").at(-1)}))];
+  if (figs.length) {
+    add(area, "h3", "原尺寸图表", "sectionLinks");
+    const list = add(area, "ul", undefined, "links");
+    for (const spec of figs) link(add(list, "li"), spec.path, spec.label);
+  }
+}
+
+overview();
+industryPaint();
+matrixPaint();
+groupPaint();
+evidence();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,5 @@
+﻿case,date,next_date,origin,origin_name,target,target_name,origin_residual_pp,origin_prior_q80_pp,target_residual_pp,target_next_residual_pp,target_prior_q80_pp
+both_strong_no_follow_through,2026-07-23,2026-07-24,801050,有色金属,801960,石油石化,2.70037771,1.32568703,1.74439409,-2.74613058,1.45906412
+both_strong_no_follow_through,2026-07-30,2026-07-31,801050,有色金属,801960,石油石化,1.89851002,1.32568703,1.90274497,-0.21086918,1.42491674
+target_initially_quiet_next_day_strong,2026-08-05,2026-08-06,801050,有色金属,801960,石油石化,2.74453274,1.00815236,-0.09559685,1.79912115,1.22160550
+target_initially_quiet_next_day_strong,2026-08-07,2026-08-10,801050,有色金属,801960,石油石化,1.36211862,1.32568703,0.90326700,1.61032280,1.22160550

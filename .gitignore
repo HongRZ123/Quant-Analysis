@@ -1,0 +1,54 @@
+# 本机环境与 Python 缓存
+.env
+.env.*
+!.env.example
+!.env.template
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# 本机数据、缓存与运行日志
+/data/
+.cache/
+*.log
+
+# 凭证与密钥
+.aws/
+.ssh/
+secrets/
+credentials.json
+*.pem
+*.key
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+# 内部协作与资源资料
+AGENTS.md
+/docs/
+/src/*/private/
+/.agents/
+/.codex/
+
+# 复算产生的行情工作切片
+/src/**/panel.csv
+
+# 已整理的分析执行日志
+!/src/analysis-26-1123-1/baseline/reproduction.log
+!/src/analysis-26-1123-1/baseline/minute_replay.log
+!/src/analysis-26-1123-1/expanded/expanded-replay.log
+
+# 本地文章库与导入流程
+/Quant Analysis Report/
+/scripts/Import-Reports.cmd
+/scripts/import_reports.py
+/scripts/test_import_reports.py

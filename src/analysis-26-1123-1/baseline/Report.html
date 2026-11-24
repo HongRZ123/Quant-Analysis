@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>A 股板块轮动综合分析</title>
+<style>
+:root{--ink:#172932;--muted:#415661;--link:#0e506a;--accent:#1a6572;--paper:#fff;--soft:#edf5f6;--line:#d2dee3;--warm:#9e572c}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f7;color:var(--ink);font:16px/1.76 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:56rem;margin:auto;padding:1.25rem 1.1rem 2.5rem;background:var(--paper)}
+header{border-top:5px solid var(--accent);padding:1.1rem 0 .5rem}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.65rem);margin:.35rem 0 1.1rem}
+h2{font-size:clamp(1.45rem,4.5vw,2.05rem);margin:0 0 .85rem}
+h3{font-size:1.15rem;margin:1.3rem 0 .35rem}
+p,ul{margin:.55rem 0 1rem}
+ul{padding-inline-start:1.4rem}
+li{margin:.4rem 0}
+a{color:var(--link);text-underline-offset:.18em}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:.18rem .9rem;padding:.2rem 0}
+nav a{display:inline-block;padding:.35rem 0;font-weight:650}
+section{border-top:1px solid var(--line);padding:1.55rem 0 .85rem;margin-top:.3rem}
+.eyebrow,.source,.caption,figcaption{font-size:.9rem;color:var(--muted)}
+.lead{background:var(--soft);border-left:4px solid var(--accent);padding:.75rem 1rem;margin:.5rem 0 1rem}
+.lead p{margin:0}
+figure{margin:1rem 0 1.3rem}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+figcaption{margin:.4rem 0}
+.scroll{overflow-x:auto;margin:.8rem 0 1.14rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border-bottom:1px solid var(--line);padding:.52rem .55rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:660}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cases{display:grid;grid-template-columns:minmax(0,1fr);gap:.45rem .9rem;margin:.75rem 0}
+.case{padding:.55rem .75rem;border-left:2px solid var(--line)}
+.case p{margin:.25rem 0}
+.case time{font-weight:710;color:var(--link)}
+details{border-top:1px solid var(--line);padding:.55rem 0;margin:.55rem 0}
+summary{font-weight:680;cursor:pointer;padding:.3rem 0}
+code{font:0.9em ui-monospace,Consolas,monospace;background:#eff3f4;padding:.08em .2em}
+@media(min-width:680px){main{padding:2.25rem 3rem 3rem}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:2rem 0 1rem}}
+@media print{body{background:#fff}main{padding:0;max-width:none}figure,.case{break-inside:avoid}details>*{display:block}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">申万 2021 一级行业 · 日线 2021-12-14 至 2026-08-20 · 分钟覆盖核对至 2026-11-23</p>
+<h1>A 股板块轮动综合分析</h1>
+<div class="lead"><p>这段历史里，<strong>同日联动是常态，持续的群组结构只出现在部分板块，榜单交替对时间接力的解释有限。</strong>固定群组的双向强弱切换在日频略多于打散同步后的对照。到了五交易日尺度，换领先组时的强弱切换比例仍在对照区间内。价量与盘中结果也显示，关系在同一时点最清楚，延后一窗或一天以后明显减弱。</p></div>
+<nav aria-label="报告导航"><a href="#market">市场与群组</a><a href="#handoff">接替与榜单</a><a href="#intraday">成交与盘中</a><a href="#coverage">口径与覆盖</a><a href="atlas.html">交互图谱</a></nav>
+</header>
+<section id="market">
+<h2>大盘主导同步，小群组有持续性</h2>
+<p>31 个一级行业、1,136 个共同收益日。465 个行业对在同一批 1,046 天的相关中位数从 <strong>0.556</strong> 降至中证全指调整后的 <strong>0.044</strong>。改用沪深 300、中证 1000 或同时排除比较双方的其余行业等权收益，调整后中位数分别为 0.187、0.128、0.018。82 对在中证全指和排除双方两口径间改变符号。煤炭与石油石化在各调整口径下仍约 0.64，在九个可比较半年度都同组。两者同时落入各自调整后收益下尾有 116/956 天（12.13%），按各自频率相乘的对照是 4.38%。</p>
+<p>市场环境会改变共振强度。按截至前一日的市场波动划分，原始／调整后相关中位数在高波动日为 0.599／0.078（482 天），常态为 0.503／0.013（514 天）。非重叠五日和 21 日窗口的调整后中位数仍只有 0.059、0.089，分别有 214 和 51 块。2024-09-30 全部行业上涨，收益四分位距仍达 2.72 个百分点。2026-07-20 宽基小跌 0.58%，15 个行业上涨，调整后的四分位距为 2.76 个百分点。同步与分化可以在同一天共存。 [<a href="evidence/structure_slices.csv">各尺度与市场状态</a>] [<a href="evidence/pair_benchmark_tail.csv">全部行业对与尾部</a>]</p>
+<figure><img src="evidence/structure_market.png" alt="市场收益、行业广度、离散度和相关性随时间变化"><figcaption>市场时间轴。共同涨跌、分化幅度及异常集中各自保留，便于回查时期。</figcaption></figure>
+<h3>2024 年换组明显，整体关系仍有连续性</h3>
+<p>统一使用事前 120 日调整和同一组交易日。把 2024 年中证全指绝对涨跌最大的五天从所有口径同时删除，再从分界两侧各取 116 个有效日。市场调整后的同组行业对交并比仍只有 <strong>0.23–0.48</strong>，同时 465 条连续相关的跨期相关仍有 <strong>0.72–0.88</strong>。许多组边界变了，连续的行业对关系保留了较高相似度。把聚类标签变化直接读成市场结构断裂，会夸大变化。</p>
+<div class="scroll" role="region" aria-label="2024年结构稳健性" tabindex="0"><table>
+<thead><tr><th scope="col">参考口径</th><th scope="col">同组边保留<br>删日前 → 匹配后</th><th scope="col">计算机—通信<br>2024H1 → H2</th><th scope="col">计算机—通信<br>较长两段</th></tr></thead>
+<tbody>
+<tr><th scope="row">原始收益</th><td class="n">0.935 → 0.873</td><td class="n">0.884 → 0.796</td><td class="n">0.846 → 0.651</td></tr>
+<tr><th scope="row">中证全指</th><td class="n">0.361 → 0.413</td><td class="n">0.594 → 0.361</td><td class="n">0.662 → 0.093</td></tr>
+<tr><th scope="row">沪深 300</th><td class="n">0.453 → 0.481</td><td class="n">0.800 → 0.626</td><td class="n">0.774 → 0.341</td></tr>
+<tr><th scope="row">中证 1000</th><td class="n">0.320 → 0.231</td><td class="n">0.675 → 0.201</td><td class="n">0.622 → 0.050</td></tr>
+<tr><th scope="row">逐对排除双方</th><td>单对复查</td><td class="n">0.697 → 0.540</td><td class="n">0.731 → 0.421</td></tr>
+</tbody></table></div>
+<p>计算机与通信的联系减弱，在替代基准和删日后都保留。后段相关可在 <strong>0.05 至 0.42</strong> 之间，幅度依赖所选基准。较长两段同样剔除上述五天，再各取 517 天。原半年度完整样本为 117／125 天。2024-10-08 的原始上涨也说明相对分化可以很强：按 2024H1 固定群组，电子／计算机／传媒／通信原始平均涨 11.62%，调整后 +2.70%。地产／建材／建筑装饰也涨 3.68%，调整后为 −3.89%。 [<a href="evidence/group_change_robustness.csv">群组与相关矩阵敏感性</a>] [<a href="evidence/pair_break_robustness.csv">单对匹配复核</a>] [<a href="evidence/robust_extreme_dates.csv">统一删除的五个交易日</a>]</p>
+<figure><img src="evidence/structure_groups.png" alt="各时期行业群组及同组行业对的延续"><figcaption>半年度成员变动。所有行业都保留在结构视图中，固定群组接替检验另行定义参赛集合。</figcaption></figure>
+</section>
+<section id="handoff">
+<h2>榜单经常换，群组接替需要双方都变</h2>
+<p>用截至 2022 年底的 166 个有效日构建并冻结 9 个多行业群组，覆盖 26 个行业。2023-01-03 至 2026-08-20 的测试中，以各组等权收益相对中证全指的差值排领先。双向接替要求旧领先组由跑赢变为跑输、新领先组由跑输变为跑赢。若旧组成交份额同时下降、新组份额同时上升，另列为份额同向。组金额除以 <strong>固定 31 行业</strong>的区间合计成交额，包含五个未进入群组排名的行业。五日是互不重叠的五个交易日区间，前后段边界不跨接。</p>
+<div class="scroll" role="region" aria-label="群组接替频率" tabindex="0"><table>
+<thead><tr><th scope="col">尺度</th><th scope="col">领先组换位</th><th scope="col">双向跨过宽基</th><th scope="col">双向且份额同向</th><th scope="col">已换位中双向占比<br>实测／错位对照</th></tr></thead><tbody>
+<tr><th scope="row">日</th><td class="n">743/878<br>84.6%</td><td class="n">300/878<br>34.2%</td><td class="n">198/878<br>22.6%</td><td class="n">40.4%<br>33.4%–38.2%</td></tr>
+<tr><th scope="row">五交易日</th><td class="n">154/173<br>89.0%</td><td class="n">59/173<br>34.1%</td><td class="n">25/173<br>14.5%</td><td class="n">38.3%<br>28.5%–39.2%</td></tr>
+</tbody></table></div>
+<p>399 次对照在固定前后段内分别循环错位各组收益，保留各组固有强弱比与序列依赖，打散组间同步。全体区间的日频双向率实测 34.2%，对照区间 28.1%–32.2%。日度的超出较小，五日已换位中的双向占比没有清楚超出对照。日度前后段双向率为 122/358（34.1%）和 178/520（34.2%），事前高波动／常态为 157/447（35.1%）和 143/431（33.2%）。事后识别的 88 个共同冲击日有 73 天换位，26 天满足双向跨过宽基，却没有一例是两组绝对收益一涨一跌。对照会同时打散共同市场驱动，因此只用它估计换位和双向率的参照水平。 [<a href="evidence/handoff_group_frequencies.csv">全样本与市场切片</a>] [<a href="evidence/handoff_group_base_rates.csv">各固定组实际基率</a>] [<a href="evidence/handoff_null_draws.csv">对照分布</a>]</p>
+<figure><img src="figures/group_handoff.png" alt="日度和五交易日领先换位、双方跨宽基、并满足成交份额方向的频率"><figcaption>橙线为 399 次错位对照的第 5 至 95 分位。份额条件单列实测，保留固定分母的加总约束。</figcaption></figure>
+<div class="cases">
+<div class="case"><time datetime="2026-07-01">2026-06-30 → 07-01 · 双向接替</time><p>电子／计算机／通信的相对回报从 +2.53 跌至 −1.56 个百分点，成交份额 47.77% → 46.37%。食品饮料／商贸零售／社会服务／美容护理从 −1.73 转为 +2.35 个百分点，份额 1.76% → 1.82%。后一天两组实际 −1.38% 和 +2.53%。</p></div>
+<div class="case"><time datetime="2025-04-07">2025-04-03 → 04-07 · 普跌中的换位</time><p>中证全指跌 9.24%，31 个行业全跌。消费组相对回报 +1.54 → +0.89 个百分点，地产建材金融组 +1.17 → +1.59 个百分点。后一天两组实际 −8.35% 和 −7.65%，份额却都升，分别为 5.94% → 6.87% 和 8.67% → 12.14%。</p></div>
+<div class="case"><time datetime="2024-09-30">2024-09-27 → 09-30 · 共同上涨中的换位</time><p>中证全指涨 9.64%，消费组和电子计算机通信组都跑赢，后一天分别涨 10.63% 和 12.52%。新领先组份额 25.44% → 23.55%，价格名次领先与份额变化方向不同。</p></div>
+<div class="case"><time datetime="2025-07-31">2025-07-18–24 → 07-25–31 · 五日接替</time><p>钢铁煤炭石化组的超额 +5.54 → −2.00 个百分点，电子计算机通信组 −2.45 → +3.35 个百分点。两组成交份额分别为 3.03% → 2.60%、23.19% → 26.31%。</p></div>
+</div>
+<p>固定组的接替是相邻区间的事后描述。用全体 930 个有向行业对检查次日先后，最大偏相关 0.122，低于错位对照的 95 分位 0.124。有色金属处于自身上尾时，石油石化同日也走强为 65/191（34.0%），对照为 119/705（16.9%）。过滤石化当日已走强的日期，次日差值在前后段从 −1.49 转为 +10.87 个百分点。交通运输与建材第十个交易日的单日关系是例外，1,001 天偏相关 −0.189，超过全期限错位基线第 95 分位 0.141。去掉十个影响日期并重估后降到 −0.121，第 2 日近零，未来五日累计前后段方向不同。两个最大影响起始日为 2026-07-06 和 2026-06-12。这个极值值得复核，现有证据只定位到选定的单日期限。 [<a href="evidence/handoff_examples.csv">案例完整日期及份额</a>] [<a href="evidence/temporal_lags.csv">全量领先扫描</a>] [<a href="evidence/temporal_lag_horizon_null.csv">各期限错位对照</a>] [<a href="evidence/lag_influence_sensitivity.csv">长滞后影响点</a>]</p>
+</section>
+<section id="intraday">
+<h2>成交区分背景，盘中显示价格何时变化</h2>
+<p>同样的收益差可能对应不同的异常程度。2026-02-24，通信跑赢宽基 1.99 个百分点（自身第 81 分位），建筑装饰跑赢 1.21 个百分点（自身第 96 分位）。在统一自身历史尺度的成交比较中，各行业成交额对自身中位数的偏离普遍同步，同日相关中位数 0.464。改看 31 行业内部成交份额变化，同日中位数为 −0.017，共同分母会产生机械约束。匹配来源行业价格方向、幅度及前一日市场状态后，成交活跃与常态之间的其他行业收益差绝对中位数同日约 9–11 个基点，次日约 7 个基点，次日差在前后期同号约一半。1,056 个共有起始日上的价格和成交两个方向均支持同日联动更强。 [<a href="evidence/temporal_strength_cases.csv">行业尺度实例</a>] [<a href="evidence/amount_overview.csv">双向价量条件概览</a>] [<a href="evidence/amount_conditions.csv.gz">全部条件对照</a>]</p>
+<p>历史分钟数据源 的分钟库覆盖 31 个一级行业和沪深 300。调整系数按相同钟点、仅用此前完整日估计。437 个与日线重叠且过预热的日期，各含上午三次和下午三次相邻半小时比较，共 <strong>2,622</strong> 个共同起始窗。同窗和下一窗用同一批起始窗，跳过午休和隔夜边界。调整后相关中位数由同窗 <strong>0.191</strong> 降到下一窗 <strong>0.007</strong>。控制目标行业当窗表现后，930 个方向的下一窗偏相关绝对中位数为 0.025。盘中选择了完整日，2025 年仅 17/243 天符合要求。147 条被抽检完整指数日中，分钟与本机日线收盘有 139 条相差超过 1 个基点，最大约 2.96%，两套收益各自在原来源中计算。 [<a href="evidence/minute_pair_check.csv">同窗与下一窗行业对</a>] [<a href="evidence/minute_summary.json">覆盖和口径</a>] [<a href="evidence/minute_daily_reconciliation.csv">收盘与量额对账</a>]</p>
+<figure><img src="figures/minute_price_amount_case.png" alt="2024年10月8日群组开盘至收盘的价格变化和各半小时成交额倍数"><figcaption>2024-10-08。相对成交额以此前 20 个完整日同一时间窗的中位数为基准。虚线为午休。</figcaption></figure>
+<p>2024-10-08 科技组相对分钟库前收开盘已涨 13.69%，到 11:00 较开盘回落 6.15%。10:31–11:00 的 31 行业成交额是此前同时间窗的 10.03 倍，活跃期出现在高开后的回落中。2026-07-20 煤炭石化组从开盘较前收 −0.44% 走到收盘 +4.67%，开盘半小时的自身成交倍数为 1.53，31 行业合计只有 0.84 倍。两个日期分别体现普遍活跃和局部活跃。成交额及份额衡量交易活动，资金从何处转向何处需要额外证据。 [<a href="evidence/minute_cases.csv">时段和数值</a>]</p>
+</section>
+<section id="coverage">
+<h2>样本、字段和复算范围</h2>
+<ul>
+<li><strong>日线。</strong>本机 RQAlpha Plus 日线索引包。申万 2021 一级行业共 31 个，按供应商代码、修订说明和本机切换日交叉核对。申万官网附件未能直接逐码验读。首个价格锚点 2021-12-13 不参与收益，避免跨版回填。31 行业共 1,136 个有效收益日和相同的价格、金额字段共同样本。换到价量条件的 1,056 个起始日后，原始相关中位数 0.561 → 0.562。 [<a href="https://www.swsresearch.com/institute_sw/allIndex/downloadCenter/industryType">申万分类入口</a>] [<a href="https://www.ricequant.com/doc/rqdata/python/indices-mod">米筐指数目录</a>] [<a href="evidence/coverage.csv">逐代码验收</a>] [<a href="evidence/sample_comparison.csv">共同样本复算</a>]</li>
+<li><strong>量额与分母。</strong>公开样例核对为股与人民币元。分钟量额的日内求和分别为日线的 99.31%–100.00% 和 99.34%–100.00%（147 条完整指数日），最后一分钟成交额的中位数仅为日额 0.78%，支持使用区间增量。31 行业总成交额是中证全指成交额的 94.50%–106.41%，1,137 天中 869 天超过后者。全部份额统一以固定 31 行业样本合计为分母。 [<a href="evidence/field_unit_examples.csv">单位核对</a>] [<a href="evidence/denominator_examples.csv">分母核对</a>] [<a href="https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/20231208175438-000985_Index_Methodology_cn.pdf">中证全指编制方案</a>]</li>
+<li><strong>分析边界。</strong>全量行业关系、群组结构、固定群组接替、板块自身尺度、双向价量条件及可用盘中覆盖均已完成。全市场成交份额、换手率、隔夜期内价格时序及独立样本验证未做。缺少同口径全市场分母、点时流通口径或经核验的后续独立数据。分钟结果还受 2025 年缺档和收盘跨来源差异限制。</li>
+</ul>
+<details><summary>复核细节与证据索引</summary>
+<p>群组敏感性用同一聚类距离门槛和事前回归。五个极端日以 2024 年中证全指绝对日收益统一选取，H1/H2 去除后各选最靠近分界的 116 天，较长两段各 517 天。群组交集占并集衡量离散标签，连续相关的跨期相关衡量全部成对关系。固定群组用 2022 年内可用的残差拟合，时间基准为 2024-07-01。事前波动用前 20 日，月尺度样本只有 51 块，纳入描述性比较。本报告的关系适用所示样本和口径。</p>
+<p id="attachments">全量聚合细表、图谱、程序及方法说明在离线 ZIP。打开随包附送的 <a href="README.md">文件索引</a> 或进入 <a href="atlas.html">交互图谱</a>，可按市场、群组、行业逐层回查。 [<a href="evidence/handoff_transitions.csv">所有相邻区间</a>] [<a href="evidence/group_followup_summary.json">固定群组及历时</a>] [<a href="evidence/minute_coverage_dates.csv">分钟逐日完整度</a>]</p>
+</details>
+</section>
+</main>
+</body>
+</html>

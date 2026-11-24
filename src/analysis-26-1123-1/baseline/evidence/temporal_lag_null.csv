@@ -1,0 +1,2 @@
+﻿n_permutations,n_tests,n_full,n_early,n_late,split_date,observed_max_abs,null_median,null_p95,p_all
+199,4650,1001,480,511,2024-07-01,0.18915115,0.12079193,0.14062557,0.00500000

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "sw2021_dictionary.xls",
+    "url": "https://www.swsresearch.com/swindex/pdf/SwClass2021/SwClassCode_2021.xls",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1029)>"
+  },
+  {
+    "name": "sw2021_dated_classification.xls",
+    "url": "https://www.swsresearch.com/swindex/pdf/SwClass2021/StockClassifyUse_stock.xls",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1029)>"
+  },
+  {
+    "name": "sw2014_joinquant_catalog.html",
+    "url": "https://test.demo.joinquant.com/help/api/plateData",
+    "error": "HTTP Error 504: Gateway Time-out"
+  },
+  {
+    "name": "sw2021_tushare_catalog.html",
+    "url": "https://tushare.pro/document/2?doc_id=181",
+    "http": 200,
+    "actual": "https://tushare.pro/document/2?doc_id=181",
+    "bytes": 129758,
+    "type": "text/html; charset=UTF-8"
+  }
+]

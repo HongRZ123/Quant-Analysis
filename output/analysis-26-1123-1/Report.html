@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>A 股板块轮动综合分析</title>
+<style>
+:root{--ink:#172b35;--link:#13536c;--muted:#425c68;--line:#cedce2;--soft:#eef6f6;--accent:#236773}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7f7;color:var(--ink);font:16px/1.73 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main{max-width:59rem;margin:auto;background:white;padding:1rem 1.05rem 2.75rem}
+header{border-top:5px solid var(--accent);padding:1.1rem 0 .35rem}
+h1,h2,h3{line-height:1.26;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.3rem);margin:.45rem 0 .95rem}
+h2{font-size:clamp(1.45rem,4.5vw,2.05rem);margin:0 0 .85rem}
+h3{font-size:1.12rem;margin:1.3rem 0 .3rem}
+p,ul{margin:.55rem 0 1rem}
+ul{padding-inline-start:1.4em}
+li{margin:.38rem 0}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav{display:flex;gap:.25rem .9rem;flex-wrap:wrap}
+nav a{display:inline-block;padding:.45rem 0;font-weight:670}
+.note,small,figcaption{font-size:.89rem;color:var(--muted)}
+.lead{background:var(--soft);border-left:4px solid var(--accent);padding:.75rem .95rem}
+.lead p{margin:0}
+section{border-top:1px solid var(--line);padding:1.6rem 0 .8rem;margin-top:.35rem}
+figure{margin:1rem 0 1.3rem}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+figcaption{margin:.4rem 0}
+.scroll{overflow-x:auto;margin:.8rem 0 1.25rem}
+table{width:100%;border-collapse:collapse;font-size:.91rem}
+th,td{border-bottom:1px solid var(--line);padding:.55rem;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:675}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);padding:.5rem 0;margin:.7rem 0}
+summary{font-weight:700;cursor:pointer;padding:.25rem 0}
+code{font:.9em ui-monospace,Consolas,monospace;background:#eff4f6;padding:.08em .2em}
+@media(min-width:690px){main{padding:2.2rem 3.1rem 3rem}section{padding:2rem 0 1.1rem}}
+@media print{body{background:white}main{padding:0;max-width:none}figure{break-inside:avoid}}
+</style></head><body><main><header>
+<p class="note">2005–2026 · 三段申万分类 · 5,251 个完整一级收益日</p>
+<h1>A 股板块轮动综合分析</h1>
+<div class="lead">
+<p><strong>把二十余年拉通来看，最先改变的是对市场共同驱动的估计；再往细分类下沉，改变的则是对「板块一起涨」的理解。</strong>相比近年，早期一级行业之间的同向波动要强得多。扣除宽基之后，行业间的残余共振在三个制度段都大幅收窄，但落在同一母行业下的子行业依然维持着较强关联。</p>
+<p>转向动态与量价，证据同样把几个容易混在一起的现象拆了开来：跨年代反复出现的是下尾共振而非上尾共振；从旧版到新版，各行业成交仍常同步活跃，但样本内份额的迁移和价格表现经常各走各路；榜单换位十分普遍，真正的双向接替却只在部分时期略高于保留各组自身节奏的参照。</p>
+</div>
+<nav aria-label="报告导航"><a href="#sources">三段边界与基准</a><a href="#market">共同涨跌与状态</a><a href="#timing">尾部共振与接替</a><a href="#liquidity">量价与风格尺度</a><a href="#inside">行业内部与旁证</a><a href="#intraday">盘中补证</a><a href="#coverage">覆盖与方法边界</a></nav>
+</header>
+<section id="sources">
+<h2>先立口径：为何二十余年必须拆成三个制度段</h2>
+<p>讨论长周期的板块轮动，第一步不是急着拼出一条跨越二十年的曲线，而是把分类切换和宽基口径的断点摆在明处。在申万体系里，同一个指数代码可以跨过更名、拆分与样本规则调整，直接拼接会把制度变化混成市场变化。按本机数据与目录记录，2003 版的建筑建材、交运设备、金融服务等旧指数最后有值于 2014-02-20；2014 版分类标准于 1 月生效，配套指数在本机及供应商目录中以 2014-02-21 作为切换锚，旧采掘止于 2021-12-10；2021 版则以 2021-12-13 作为切换锚。为避开切换日的价格断层，每一段首日只保留价格，收益率一律从下一交易日起算。 [<a href="https://vip.stock.finance.sina.com.cn/q/go.php/vReport_Show/kind/search/rptid/2128274/index.phtml">申万 2014 修订说明</a>] [<a href="https://www.ricequant.com/doc/rqdata/python/indices-mod">米筐指数目录</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/pc_index_catalog.csv">各代码完整段与字段</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/pc_index_identity.csv">上市、终止与原始最早日期</a>]</p>
+<p>基准和行业篮子的口径同样不支持「用新版代码往回通算」的捷径。2003 版以申万 A 指作主基准；中证全指发布于 2011-08-02，本机在此之前的记录属于发布前回溯，因此只在后两段统一用它作主基准。行业篮子的成交额核对给出了直接证据：旧 28 个行业的总成交额与同期申万 A 指贴合很紧，1,904 天全部落在 ±1% 以内；一旦改用本机回溯的新版 31 个代码去重算同一旧时期，合计成交额与申万 A 指的比值中位数抬高到 <strong>102.21%</strong>，最高达到 108.85%。正因如此，全文按各时期实际有效篮子分段计算，同时保留版本断点和重叠嫌疑的记录。 [<a href="https://finance.sina.com.cn/stock/t/20110711/012010123117.shtml">中证指数公司发布公告</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/classification_amount_reconciliation.csv">行业篮子与申万 A 指核对</a>]</p>
+<div class="scroll" tabindex="0" role="region" aria-label="制度段样本与相关性"><table>
+<thead><tr><th scope="col">制度段</th><th scope="col">行业与完整收益日</th><th scope="col">同日相关中位数<br>原始 → 主基准调整</th><th scope="col">同一匹配日用申万 A 指／沪深 300</th></tr></thead><tbody>
+<tr><th scope="row">2003 版</th><td>23 个，2,212 日<br>2005-01-05 至 2014-02-20</td><td class="num">0.813 → 0.104<br>2,061 日</td><td class="num">0.104／0.314</td></tr>
+<tr><th scope="row">2014 版</th><td>28 个，1,903 日<br>2014-02-24 至 2021-12-10</td><td class="num">0.728 → 0.034<br>1,813 日</td><td class="num">0.025／0.358</td></tr>
+<tr><th scope="row">2021 版</th><td>31 个，1,136 日<br>2021-12-14 至 2026-08-20</td><td class="num">0.556 → 0.044<br>1,046 日</td><td class="num">0.046／0.187</td></tr>
+</tbody></table></div>
+<p>上表把三段的样本跨度、原始同步以及扣除宽基后的残余相关摆在同一视野里。读表时需要区分两列调整口径：中列沿用各段各自的主基准，可见三段从原始相关到主基准调整后都出现大幅回落；右列则在同一匹配日下并列改用申万 A 指与沪深 300 调整，两组数字拉开明显差距，说明「扣除大盘后还剩多少同步」对宽基选样本身就很敏感。此外，日线主源来自同一供应商的新旧归档快照，较早两段的收盘、前收、成交量与成交额逐值相同，新版重叠 882 天核对仅发现一处金额差异；不过，这证实的是存档一致性，盘中原始接收时点仍不可追溯。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/archive_version_parity.csv">本机新旧快照逐代码对账</a>]</p>
+</section>
+<section id="market">
+<h2>共同市场成分很强，行业底色仍依赖状态</h2>
+<p>全行业成对中位数的年代落差，并不是分类数量从旧版增至新版才制造出来的假象。把视线收束到 6 组粗粒度经济对应项——金融、医药、食品家电、建筑建材、交通与农林牧渔——在三段里分别按各自有效行业篮子计算，金融和建筑取各版可对应的代码，并允许历史成员与权重随版本演变。结果，这 6 组的成对原始相关中位数仍依次从 0.827 降至 0.728、0.598。但若统一按申万 A 指做市场调整，组对中位数则依次为 0.031、−0.004、0.217。换言之，总体原始同步减弱之后，局部行业群之间的相对紧密度依然会重新排布，全行业成对中位数也容易遮住子集内部的结构变化。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/long_stable_group_pair.csv">粗粒度对应组全对照</a>]</p>
+<figure><img src="long_market_regimes.png" alt="三个申万制度段内逐年原始与市场调整后行业相关中位数"><figcaption>分段年图沿用各段主基准，分类切换不连线。2008 年、2015 年和 2024 年原始中位数分别为 0.883、0.869 和 0.711。</figcaption></figure>
+<h3>波动与活跃背景对行业同步的影响并非单向</h3>
+<p>逐年曲线的起伏背后，市场环境的变化并不会把行业关系固定推向同一个方向。按此前 20 日波动划分高波动与常态两类背景，2014 版高波动／常态的调整后相关中位数为 0.045／0.008，2021 版为 0.078／0.013，高波动期残余同步更高；但在早期，两者为 0.094／0.100，并未呈现同样方向。事前成交活跃标签在不同年代的效果同样会变：2014 版活跃日之后的原始相关中位数为 0.643，明显低于较安静背景下的 0.793，而新版里两者几乎没有拉开，分别为 0.548／0.559。</p>
+<p>更重要的是，市场涨跌广度、横截面收益分化和行业成对共振各自刻画不同的侧面，彼此不能替代，更不能把扣除市场后的相关变化直接读成因果驱动。2021-09-01 就是一个很清楚的例子：当日中证全指仅微涨 0.05%，表面看似平淡，但 28 个一级行业的收益四分位距却拉大到 4.11 个百分点。大盘接近走平的日子里，行业之间依然可以剧烈分化。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/long_state.csv">年度、趋势、波动、成交状态</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/long_cases.csv">广度、分化、集中案例</a>]</p>
+<h3>抽样波动与跨期矩阵复核</h3>
+<p>在比较各段调整后中位数的细微高低前，有必要看清统计量自身的抽样波动。采用 15 交易日成块重抽样来保留短期序列依赖，三段调整后中位数的第 2.5–97.5 分位区间依次为 0.079–0.122、0.019–0.050 和 0.017–0.078。因为早期段的基准和分类组合与后两段不同，这些区间主要用于衡量各段自身在短程依赖下的波动幅度。在近年窗口里，上一版报告对 2024H1→H2 的复查也继续成立：前后各 116 天、删去同一组五个极端日后，同组边交并比落在 0.23–0.48，连续相关矩阵则保持 0.72–0.88 的跨期相似度。具体到个体配对，计算机—通信在较长的两段里都有所减弱，而它在后段的强弱读数仍会受所选宽基的影响。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/long_bootstrap.csv">成块重抽样</a>] [<a href="../../src/analysis-26-1123-1/baseline/evidence/group_change_robustness.csv">2024 统一样本复核</a>]</p>
+</section>
+<section id="timing">
+<h2>下尾共振反复出现，时间接替跨段证据有限</h2>
+<p>理解了同日同步的结构后，轮动分析的核心问题就落到时间维度：行业之间的关联，究竟主要是同一天里的极端共振，还是能够跨日、跨周延续的先后接替？两者在证据上需要分开看。</p>
+<h3>同日尾部共振与次日方向性扩散</h3>
+<p>用截至前一日的 120 个交易日来滚动界定各行业市场调整后收益的上下尾，再把成对同落尾部的实际频率与各行业本期实际入尾频率的乘积作比较，可以看到一条跨越三个制度段的规律：三段同落上尾的频率增量中位数分别为 <strong>+0.90、+0.55、+0.52 个百分点</strong>，而同落下尾的频率增量中位数依次达到 <strong>+1.44、+1.26、+0.98 个百分点</strong>；相反尾部同日共现的频率则分别低 0.74、0.37、0.31 个百分点。共同下行的共振在三个版本里都比共同上行更突出。</p>
+<p>一旦从同日共尾转向跨日扩散，信号便迅速走弱。当行业 A 当日已落入上尾、而行业 B 尚未走强时，B 次日进入自身上尾的频率增量中位数在三段分别缩小到 +1.45、+1.14、+0.46 个百分点，而且三段的第 10–90 分位区间全部跨零，说明不同行业对之间方向并不一致。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/long_pair.csv">一级全对共尾分布</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/long_directional_tail.csv">方向性扩散全表</a>]</p>
+<h3>有向偏相关与排名留存</h3>
+<p>线性跨期检验给出的幅度同样有限。控制目标行业当日和此前五日表现后，来源行业对目标行业未来一日、五日累计和二十一日累计的有向偏相关绝对值中位数，在三个制度段均约 <strong>0.022–0.026</strong>。如果把三个制度段依次切成三个、三个和两个固定历史分段，检验次日偏相关在每一段都保持同方向且绝对值高于 0.05 的稳定行业对，占比仅约 2.4%、1.3%、5.2%。</p>
+<p>尽管稳定的定向传导很少，邻接区间的实际排名仍带有温和的自身节奏：日度前列留存率在三段为 27.3%、26.0%、22.6%，高于以各行业实际入围频率构造的独立对照 23.0%、23.0%、21.1%；五日维度上，从前列落到后列的比例也同样超过对应粗基线。至于约月度期限，三段分别有 100、85、49 个不重叠区间，可作为描述性端点参考。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/long_lag.csv">全体方向、期限与分段</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/long_scales.csv">日／五日／二十一日</a>]</p>
+<h3>冻结群组后，较早年代改写了接替结论</h3>
+<p>单看单个行业排名的换位，容易把随机波动误读成板块轮动。为此，各版用初始历史形成并冻结多行业群组，之后统一把群组实际超额对照同一申万 A 指，并设定严格判准：只有旧领先组由赢转输、同时新领先组由输转赢，才计作一次双向接替。参照分布采用 399 次分段循环错位，以保留每个群组自身的强弱基率与序列依赖。由于三段实际形成的固定群组数为 3、6、9 个，组数和行业构成不同，判断时应优先拿各段实测值对照本段的错位区间。</p>
+<div class="scroll" tabindex="0" role="region" aria-label="冻结群组的接替及基线"><table>
+<thead><tr><th scope="col">制度段</th><th scope="col">日度换位／双向</th><th scope="col">已换位中双向<br>实测／本段错位区间</th><th scope="col">五日已换位中双向<br>实测／本段错位区间</th></tr></thead><tbody>
+<tr><th scope="row">2003</th><td class="num">62.7%／14.9%<br>1,969 次</td><td class="num">23.7%／26.9–31.6%</td><td class="num">25.8%／25.5–34.6%<br>391 次</td></tr>
+<tr><th scope="row">2014</th><td class="num">79.8%／32.2%<br>1,688 次</td><td class="num">40.3%／36.0–39.8%</td><td class="num">38.5%／31.3–39.7%<br>335 次</td></tr>
+<tr><th scope="row">2021</th><td class="num">84.1%／33.9%<br>878 次</td><td class="num">40.4%／34.1–38.8%</td><td class="num">36.7%／27.7–38.4%<br>173 次</td></tr>
+</tbody></table></div>
+<p>放进长历史对照后，直觉里的「稳定接力」图景被改写了。早期在换位后发生双向接替的比例反而低于本段日度错位参照，背后可能包含更强的共同运动，也与集中群组的构造差异有关；后两段日度已换位中的双向接替虽略超出各自错位上沿，但在五日维度上，三段条件都未能清楚超出参照范围。如果再叠加「成交份额同时反向变化」的条件，日度同时满足的样本在全部比较中只占 7.4%、19.4%、23.2%。</p>
+<p>新版中的两个具体交易日对照仍很直观：2025-04-07，两个领先组都跌逾 7%，同时都提高了各自的样本内成交份额；2026-07-01，电子计算机通信组与消费组双双跨越宽基，两者的成交份额则一降一升。至于个别长滞后项上出现的较大极值，仍只能按探索性线索看待，例如交通运输对建筑材料第十日的 −0.189，删去十个高影响日后就缩减为 −0.121。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/group_long_frequencies.csv">各版分段与市场切片</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/group_long_reference.csv">错位全分布</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/group_long_cases.csv">各版正反案例及份额</a>] [<a href="../../src/analysis-26-1123-1/baseline/evidence/lag_influence_sensitivity.csv">长滞后影响日复核</a>]</p>
+</section>
+<section id="liquidity">
+<h2>总活跃度、份额和价格各自变化</h2>
+<p>上述案例里成交份额和价格表现的错位并非偶然。分析量价时，必须把「各行业是不是一起放量」和「样本内成交份额怎么再分配」拆成两个独立问题。</p>
+<h3>总活跃度同起同落，样本内份额迁移对价格指向微弱</h3>
+<p>先看相对于自身常态的总活跃度。以各行业此前 60 日中位数作校准，行业间成交额活动的同日相关中位数在三段依次为 <strong>0.755 → 0.619 → 0.456</strong>；同样校准成交量（以股数计），三段中位数为 <strong>0.731 → 0.593 → 0.398</strong>。从旧到新，同步活跃的强度虽随年代递减，但依然明显存在，同时人民币金额与股数口径的读数已经出现差异。</p>
+<p>一旦换到样本内成交份额，画面立刻不同。由于各行业份额共享同一总分母，机械约束使份额变化的跨行业相关中位数在三段都落在约 −0.02 附近。再把来源行业的份额变化与目标行业的超额收益做对照，三段同日相关绝对中位数约 0.046–0.067，推到次日更是只有 0.013–0.018。长样本复现了原有主结果，近年进一步按价量方向与幅度精细匹配后，次日条件差也仅约 7 个基点，且前后段同号的比例只在约一半左右。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/long_activity.csv">量、额、份额与价格的全对照</a>] [<a href="../../src/analysis-26-1123-1/baseline/evidence/amount_overview.csv">近年价量条件复核</a>]</p>
+<h3>行业自身尺度演变与风格、主题旁证</h3>
+<p>把镜头转回单个行业自身，波动和量价特征也会随历史阶段改写。电子在三个制度段的日波动相对接近，分别为 2.22%、2.01%、2.17%；银行则在后两段由 1.49% 降至 1.09%，但自身成交额偏离与绝对涨跌的相关却从 0.37 升到 0.54，波动收敛的同时，放量与大幅波动的绑定反而更紧。</p>
+<p>外部风格和主题指数可以旁证其中一部分行为。银行与中证 500 减沪深 300 的规模代理在相应两段的相关为 −0.71、−0.51；同期电气／电力设备与发布后的中证光伏主题代理相关达到 0.83、0.77。这些公开指数有助于理解行业特征，但它们的选样口径与申万行业分类存在重叠，不能当作完全外生的独立解释。配套的行业自身统计表还一并列出几何年化价格漂移、波动分位、偏度、尾部、涨跌环境与活动基线，其中年化价格漂移按各段独立统计，未计分红。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/long_own.csv">行业自身历史尺度</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/long_styles.csv">规模、价值、红利与光伏公开指数旁证</a>] [<a href="https://www.sse.com.cn/market/sseindex/diclosure/c/c_20190328_4749468.shtml">光伏产业指数发布公告</a>]</p>
+</section>
+<section id="inside">
+<h2>层级越细，越能解释母指数为何掩盖分化</h2>
+<p>前文讨论始终停留在一级行业指数层面。然而，一级指数上涨并不自动意味着内部成员普涨；把一级表现、二三级子行业分化和独立个股旁证分层拆开，才能看清「板块行情」的真实内部结构。</p>
+<h3>二三级历史覆盖与目录边界</h3>
+<p>下沉之前需要先交代细分类的覆盖范围。2014 版从老目录交叉识别出 107 个二级代码，其中 100 个拥有全段价格记录，覆盖全部 28 个一级行业；需要注意，这 107 项包含五个早已停用的别名和两个历史不完整项，不能拿来重算官方 104 分类，部分名称也沿用了供应商快照别名，跨版对照仅限于历史归属清晰且标签保留的条目。2021 版的 134 个目录二级分类中，有 124 个已发布并具完整日线，覆盖全部 31 个一级；346 个目录三级分类中，有 259 个已发布且价格完整，归属 122 个二级母类。 [<a href="https://test.demo.joinquant.com/help/api/plateData">聚宽历史行业目录</a>] [<a href="https://tushare.pro/document/2?doc_id=181">公开 2021 版分类表</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/l2_coverage.csv">二级逐代码覆盖</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/l3_coverage.csv">三级逐代码覆盖</a>]</p>
+<figure><img src="l2_coherence.png" alt="2014版和2021版二级行业在同母与跨母情况下的调整后相关"><figcaption>调整中证全指后，同母二级行业的相关中位数为 0.280／0.428，跨母为 0.060／0.042。</figcaption></figure>
+<h3>同母凝聚很强，但一级与二级仍常出现广度背离</h3>
+<p>剥离中证全指之后，行业归属本身仍留有清晰底色。不仅全体二级呈现出同母远高于跨母的格局，把比较严格收窄到两版共同保留、且母行业代码不变的 49 个二级行业后，58 对可比同母关系的调整后相关中位数也从 <strong>0.399 升到 0.457</strong>，变动方向与全体二级一致，只是幅度更温和。继续下沉到 2021 版三级，271 对同母三级的调整后相关中位数高达 <strong>0.440</strong>，33,140 对跨母三级仅 <strong>0.057</strong>；同母共强比实际基率多出 4.64 个百分点，跨母只多 0.68。同一行业底色在更细层级上反复显现。</p>
+<p>但同母平均关联较强，并不代表母指数每次收涨都是内部普涨。统计显示，一级行业上涨、而有涨幅的二级子行业却不到一半的情况，在 2014 版出现过 989/24,181 个行业日，在 2021 版也有 859/16,902 个行业日。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/l2_retained_same_parent_edges.csv">保留标签的同母匹配对</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/l2_internal_daily.csv">母行业与子行业广度全表</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/l3_relationships.csv.gz">三级全部关系</a>]</p>
+<h3>独立个股旁证：集中贡献如何撑起行业涨幅</h3>
+<figure><img src="citics_internal_breadth.png" alt="中信行业中股票上涨广度与前一日成交额加权收益代理"><figcaption>中信 2019 有效日期归属的独立旁证。左上角表示加权代理上涨、行业内上涨股票却不到一半。</figcaption></figure>
+<p>2026-06-24 的建材行情把这种内部背离摆在了桌面上。当日申万建材上涨 <strong>4.10%</strong>，但可用的二级子行业里只有 1/3 收涨。同日用中信 2019 有效日期归属区间做独立核对，建材 83 只有效股票中仅有 26.5% 上涨，等权收益为 −1.25%；然而按前一日成交额加权的收益代理却高达 +6.40%，其中贡献最高的五只股票就占了绝对加权贡献的 87.5%。</p>
+<p>放到更长样本里，这类结构并不罕见。独立的中信个股样本覆盖 2020-01-03 至 2026-08-20、30 个行业、共 48,041 个合格行业日。在前一日成交额加权代理上涨的 23,354 个行业日中，有 <strong>4,653 个（19.9%）</strong>内部不足一半股票上涨；从集中度看，绝对贡献前五项占比的中位数在等权口径下是 18.5%，换到前日成交额加权口径便升至 45.0%。该旁证按此前交易日的有效归属区间匹配成分并留存日期来源，没有把当前成分往回填补。需要守住边界的是，这套独立旁证刻画的是行业内部异质性与集中度，若要做申万指数自身的精确权重归因，仍离不开申万逐日历史权重。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/citics_internal_summary.json">分类与个股覆盖验证</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/citics_internal_daily.csv.gz">行业内全量聚合</a>] [<a href="../../src/analysis-26-1123-1/expanded/evidence/citics_internal_cases.csv">内部差异日期</a>]</p>
+</section>
+<section id="intraday">
+<h2>盘中补证：拆开日线里的高开、持续与逆向交易</h2>
+<p>日线把四个小时的博弈压成一个收盘涨跌幅，很多盘中完成的高开、放量与反转，在日频视角下根本看不出来。不过，在引用分钟结果补足日线之前，必须先把分钟数据的覆盖缺口和口径差异讲透：历史分钟数据源 的早期分钟文件只有部分新版指数的前延记录，缺少旧 23／28 篮子的同期完整数据；即便是近期，完整 32 条序列也只覆盖 538/823 天，其中 2025 年更是只有 17/243 天完整。此外，147 个抽检完整指数日里，有 139 个的分钟收盘与日线收盘相差超过 1 基点，最大差距达 2.96%，因此日线与分钟两个来源必须各自独立计算，不能混接。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/source_minute_catalog.txt">服务器逐文件时间和字段</a>] [<a href="../../src/analysis-26-1123-1/baseline/evidence/minute_coverage_dates.csv">分钟全年完整度</a>]</p>
+<p>在可核的共同样本范围内，盘中比较覆盖原有 31 个行业加沪深 300，保留 437 个与日线覆盖重叠且通过预热的共同日；每日取六次不跨午休或隔夜的相邻半小时比较，共 2,622 个起始窗。同窗与下一窗严格使用同一配对样本，按钟点用此前完整日校准后，相关中位数从 <strong>0.191 → 0.007</strong>，同窗可观测到的关联读数在相邻下一窗接近于零。 [<a href="../../src/analysis-26-1123-1/baseline/evidence/minute_pair_check.csv">共同配对全表</a>]</p>
+<figure><img src="reference_minute_price_amount_case.png" alt="2024年10月8日各行业群组盘中价格路径及按时段校准的成交倍数"><figcaption>2024-10-08。科技组相对前收高开 13.69%，到 11:00 较开盘跌 6.15%，10:31–11:00 的 31 行业成交额为自身时段历史的 10.03 倍。日线看到了强收盘，分钟揭示高开后的放量回落。</figcaption></figure>
+<p>2024-10-08 的盘中路径直观说明了日线的盲区：当日科技组相对前收盘高开 13.69%，随后到 11:00 较开盘回落 6.15%，而在 10:31–11:00 这一时段，31 个行业的总成交额放大到自身同期历史水平的 10.03 倍。仅看日线，这仍是一根强势收涨的阳线；拆进分钟，看到的却是大幅高开之后的剧烈放量回落。</p>
+</section>
+<section id="coverage">
+<h2>全盘覆盖与可验证边界</h2>
+<div class="scroll" role="region" aria-label="统计构造与覆盖" tabindex="0"><table>
+<thead><tr><th scope="col">维度</th><th scope="col">实际完成及需要保留的边界</th></tr></thead><tbody>
+<tr><th scope="row">历史与一级</th><td>23／28／31 三段完整交易日，长样本实际重算。当时分类、宽基真正发布后的行情、供应商回溯值分别处理。按代码给出起止、最长段、量额和档案对照。</td></tr>
+<tr><th scope="row">市场、关系、尾部与状态</th><td>全对同步、正负尾、方向性扩散，按初始分类冻结的群组、日周月、市场趋势／波动／活动与固定历史阶段。相对变化保留基准和观测量。</td></tr>
+<tr><th scope="row">层级、内部和风格</th><td>2014 旧二级可确认子集、2021 已发布二三级、点时归属异质性旁证。早期 2003 二级 85 类关系缺可核的全名录和完整映射；申万历史专属权重与精确成分贡献未做。未把风格或主题当作一级行业。</td></tr>
+<tr><th scope="row">量额、份额与换手</th><td>股数和人民币金额分开校准。份额固定为各段 23／28／31 行业合计，跨期构成口径会变。缺同范围交易所总额及逐日可流通股本，未给全市场份额或换手率。分钟日内量额求和在 147 条抽检完整日均接近日线，最后一根所占很小，支持区间增量语义。</td></tr>
+<tr><th scope="row">服务器和离线</th><td>PC HDF 作为日频主源。服务器另见较晚宽基日线、仅数行部分日线和有限板指分钟覆盖，未拼接扩大。PC 个股分钟 144 天适合另作股票证据，未充当行业分钟指数。官网历史归属表未能通过连接和证书核对，以本机有日期归属记录的中信旁证补充。</td></tr>
+</tbody></table></div>
+<p>全文所有判断都止步于已核样本所能支持的范围。往后看，若能取得逐日历史成分与权重，最可能改写的是对申万板块内部集中贡献的定量拆解；而分钟数据的缺档以及与日线之间的收盘渠道差异，目前仍限制着盘中结论向更早制度段的外推。原有的较短样本报告也保留在资料包中，便于与本长周期分析直接对照。 [<a href="../../src/analysis-26-1123-1/expanded/reference/previous-report.html">上一版报告</a>] [<a href="../../src/analysis-26-1123-1/expanded/Evidence.html">全表、数据源与程序索引</a>]</p>
+<details><summary>计算说明与版本</summary>
+<p>日线收益率主用收盘除以前收，并核查前收与上一有效交易日收盘的相符性。滚动市场调整仅使用此前 120 日数据，且至少满足 90 日有效观测。高波动与总活动状态均取前一日可得指标，避免前视。周度与月度统计采用不重叠的 5／21 个交易日；方向性统计单独记录未来区间，累计窗口之间的重叠不按独立样本解读。独立股票旁证要求相邻两日均有成交，按本机日期生效因子复核除权，且单日行业覆盖至少达到 90% 和 10 只股票；等权与上日成交额加权共同构成两个口径透明的行业内部读数。 [<a href="../../src/analysis-26-1123-1/expanded/evidence/source_and_matching_audit.json">本机数据校验值</a>] [<a href="README.md">复算命令</a>]</p>
+</details>
+</section>
+</main></body></html>

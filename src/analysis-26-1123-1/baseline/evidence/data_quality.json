@@ -1,0 +1,34 @@
+{
+  "source": "本次分析输入",
+  "source_bytes": 668363830,
+  "source_sha256": "e1989988b03d0f3f8a54fd9dde0a437f7ba866076236c171907f6288e8d00d42",
+  "source_modified_utc": "2026-08-21T04:54:59.008603096+00:00",
+  "python": "3.13.5",
+  "pandas": "2.3.1",
+  "numpy": "1.26.4",
+  "h5py": "3.14.0",
+  "industries": 31,
+  "benchmark_count": 3,
+  "calendar_days": 1137,
+  "first_calendar_day": "2021-12-13",
+  "last_calendar_day": "2026-08-20",
+  "common_price_days": 1136,
+  "joint_price_amount_days": 1136,
+  "first_common_return": "2021-12-14",
+  "industry_price_quality_sums": {
+    "missing_days": 0,
+    "outside_benchmark_calendar": 0,
+    "bad_open_days": 0,
+    "inconsistent_ohlc_days": 0,
+    "prev_close_mismatches_gt_0.0001": 0
+  },
+  "amount_ratio": {
+    "n": 1137,
+    "min": 0.9449639140243538,
+    "median": 1.011412034448222,
+    "max": 1.0641161722814951,
+    "above_one_days": 869
+  },
+  "volume_ratio_above_one_days": 1137,
+  "max_absolute_industry_return": 0.13531334803197814
+}

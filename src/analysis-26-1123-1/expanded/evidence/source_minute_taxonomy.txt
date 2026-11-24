@@ -1,0 +1,12 @@
+industry manifests 32 methods {('get_industry_change', 'citics_2019'): 31, ('get_industry_mapping', 'citics_2019'): 1} objects 1
+industry b466bcc56f1427007f0679db9d920dfd4776172dbfa193ca30531de2c0f4610a.parquet 9249 ['order_book_id', 'start_date', 'cancel_date', 'industry']
+index manifests 0 methods {} objects 7
+index 34fa8e9f40ee955c10f0cb723a91668242c12b7c6d9a9d709819c0c6fc0d20ed.parquet 2630 ['open', 'high', 'low', 'close', 'amount', 'volume', 'datetime']
+index 0e6c90e4c8c0017b04db31391b88e808925b27199aade6819b930232bea7cd47.parquet 2629 ['open', 'high', 'low', 'close', 'amount', 'volume', 'datetime']
+index 8f72727416612e53d8375d1ae298a5819c3280f81e3a1ad9367ddb467637966c.parquet 2630 ['open', 'high', 'low', 'close', 'amount', 'volume', 'datetime']
+index 687af1ba4f5528435f323ca9785409270855d849f9cf03005576e6a959e0f6f6.parquet 2630 ['open', 'high', 'low', 'close', 'amount', 'volume', 'datetime']
+index 4ca9908d194641b03b917b7c450feed8d366e07fb5ae0b35c51ce903e4734d38.parquet 2629 ['open', 'high', 'low', 'close', 'amount', 'volume', 'datetime']
+index 3e092f21c07577d72b51ec4164392f9274c038156d094779e3db978d6e4b994b.parquet 2630 ['open', 'high', 'low', 'close', 'amount', 'volume', 'datetime']
+index 5543376428fe6f5344d65c1f539f69405f93b76c4eb20b5c487e8de4ddeb6e35.parquet 2629 ['open', 'high', 'low', 'close', 'amount', 'volume', 'datetime']
+securities manifests 1 methods {('all_instruments', ''): 1} objects 1
+market manifests 1413 methods {('get_price', ''): 107, ('get_stock_connect', ''): 1, ('get_capital_flow', ''): 1, ('get_securities_margin', ''): 1, ('other', ''): 1303} objects 139

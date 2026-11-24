@@ -1,0 +1,27 @@
+{
+  "source": {
+    "primary": {
+      "path": "本次分析输入",
+      "sha256": "e1989988b03d0f3f8a54fd9dde0a437f7ba866076236c171907f6288e8d00d42",
+      "bytes": 668363830
+    },
+    "secondary": {
+      "path": "本次分析输入",
+      "sha256": "5c87b7aea5db0577ec03318c18966493ffc7eecdbd0eb122831686a432521683",
+      "bytes": 1411659936
+    }
+  },
+  "retained_l2_count": 49,
+  "retained_same_parent_l2_pairs": 58,
+  "matched_l2_pair_medians": {
+    "raw_SW2014": 0.80467047,
+    "raw_SW2021": 0.7541023995,
+    "adjusted_SW2014": 0.3994558425,
+    "adjusted_SW2021": 0.457442214,
+    "both_high_SW2014": 0.08357515965000001,
+    "both_high_SW2021": 0.09361924685,
+    "independence_SW2014": 0.0440590906,
+    "independence_SW2021": 0.043750875349999996
+  },
+  "identifier_catalogue_entries": 655
+}

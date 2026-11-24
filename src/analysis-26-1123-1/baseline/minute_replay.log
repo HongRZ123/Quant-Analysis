@@ -1,0 +1,146 @@
+{
+  "source": "本次分析输入",
+  "window_start": "2023-07-03",
+  "window_end": "2026-11-23",
+  "benchmark": "000300",
+  "versions": {
+    "python": "3.13.5",
+    "pandas": "2.3.3",
+    "numpy": "2.4.2",
+    "pyarrow": "24.0.0"
+  },
+  "calendar_days": 823,
+  "full_price_days": 538,
+  "full_joint_days": 538,
+  "all_codes": 32,
+  "price_boundaries": [
+    "2023-07-03",
+    "2026-11-23"
+  ],
+  "comparison_boundaries": [
+    "2023-08-28",
+    "2026-08-20"
+  ],
+  "price_overlap_days_before_warmup": 477,
+  "full_joint_overlap_days": 477,
+  "available_cases": [
+    "2024-09-30",
+    "2024-10-08",
+    "2026-07-20",
+    "2026-08-20"
+  ],
+  "metrics": {
+    "same_sample_intervals": 2622,
+    "unique_days": 437,
+    "all_intraday_slots_before_adjacent_filter": 3496,
+    "raw_same": 0.4760061299936242,
+    "raw_next": 0.06136316499217084,
+    "adjusted_same": 0.19138728954317966,
+    "adjusted_next": 0.0065236325941381654,
+    "median_abs_next_given_target_current": 0.024972802445783322,
+    "p90_abs_next_given_target_current": 0.06067400841603735
+  },
+  "coverage_by_year": {
+    "2023": {
+      "calendar": 124,
+      "all_code_price": 124
+    },
+    "2024": {
+      "calendar": 242,
+      "all_code_price": 185
+    },
+    "2025": {
+      "calendar": 243,
+      "all_code_price": 17
+    },
+    "2026": {
+      "calendar": 214,
+      "all_code_price": 212
+    }
+  },
+  "amount_increment_check": {
+    "groups_reconciled": 147,
+    "daily_amount_sum_ratio": {
+      "0.0": 0.9934381970506394,
+      "0.1": 0.9961353633738942,
+      "0.5": 0.9999999993465525,
+      "0.9": 0.9999999998393426,
+      "1.0": 1.0000000000006957
+    },
+    "daily_volume_sum_ratio": {
+      "0.0": 0.9931306758426101,
+      "0.1": 0.9963880441615529,
+      "0.5": 1.0,
+      "0.9": 1.0,
+      "1.0": 1.0
+    },
+    "daily_amount_within_two_percent": 147,
+    "daily_volume_within_two_percent": 147,
+    "median_last_minute_amount_ratio": 0.007780745425724924,
+    "median_last_minute_volume_ratio": 0.008027379298814384,
+    "close_max_abs_diff": 133.77560000000085,
+    "close_abs_difference_over_one_bp": 139,
+    "largest_absolute_close_difference_bps": 296.3177345863799
+  },
+  "case_amount_display_verified": true,
+  "daily_matched_raw_correlation_median": 0.6085859319977154,
+  "daily_matched_000300_correlation_median": 0.24185970786373995,
+  "local_individual_stock_minute": {
+    "source": "本次分析输入",
+    "first": "2026-03-02",
+    "last": "2026-09-24",
+    "trading_days": 144,
+    "security_count": 5226,
+    "excludes_suspended_records": true,
+    "trade_count_field": false,
+    "time_zone": "Asia/Shanghai, naive",
+    "scope": "individual stock archive, excluded from sector study"
+  },
+  "price_examples": [
+    {
+      "i": "801750",
+      "j": "801770",
+      "raw_same": 0.6407485185054956,
+      "raw_next": 0.04447668843982384,
+      "adjusted_same": 0.3977290429841861,
+      "adjusted_next": 0.026946699300873567,
+      "adjusted_next_given_target_current": 0.0169585249808582,
+      "daily_raw_on_matched_dates": 0.7229023334149597,
+      "daily_adj_000300_on_matched_dates": 0.45899431139326935
+    },
+    {
+      "i": "801770",
+      "j": "801750",
+      "raw_same": 0.6407485185054956,
+      "raw_next": 0.07194690684532108,
+      "adjusted_same": 0.3977290429841861,
+      "adjusted_next": 0.03935993598822236,
+      "adjusted_next_given_target_current": -0.0005280328413358761,
+      "daily_raw_on_matched_dates": 0.7229023334149597,
+      "daily_adj_000300_on_matched_dates": 0.45899431139326935
+    },
+    {
+      "i": "801950",
+      "j": "801960",
+      "raw_same": 0.5879575891085943,
+      "raw_next": 0.04157629028187773,
+      "adjusted_same": 0.546994246172471,
+      "adjusted_next": 0.03394660622137487,
+      "adjusted_next_given_target_current": 0.032762875248085396,
+      "daily_raw_on_matched_dates": 0.7083406328413905,
+      "daily_adj_000300_on_matched_dates": 0.6622687005087856
+    },
+    {
+      "i": "801960",
+      "j": "801950",
+      "raw_same": 0.5879575891085943,
+      "raw_next": 0.040523086880004056,
+      "adjusted_same": 0.546994246172471,
+      "adjusted_next": 0.03884122388225587,
+      "adjusted_next_given_target_current": 0.05169208142738569,
+      "daily_raw_on_matched_dates": 0.7083406328413905,
+      "daily_adj_000300_on_matched_dates": 0.6622687005087856
+    }
+  ],
+  "figure_case": "2024-10-08"
+}

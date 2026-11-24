@@ -1,0 +1,50 @@
+{
+  "SW2014": {
+    "catalogue_listed": 107,
+    "expected_class_count": 104,
+    "accepted": 100,
+    "mapped_parent_groups": 28,
+    "multi_child_groups": 24,
+    "valid_return_days": 1903,
+    "ret_with_all_amount_volume": 1895,
+    "market_adjusted_days": 1813,
+    "within_parent": {
+      "pairs": 178,
+      "raw_median": 0.7207598676481548,
+      "adjusted_median": 0.2797733596961707,
+      "both_upper_excess_pp": 2.9198859175088057
+    },
+    "cross_parent": {
+      "pairs": 4772,
+      "raw_median": 0.6215622848103591,
+      "adjusted_median": 0.05958250541568706,
+      "both_upper_excess_pp": 0.7219924755678273
+    },
+    "parent_positive_multichild_industry_days": 24181,
+    "minority_child_up_days": 989
+  },
+  "SW2021": {
+    "catalogue_listed": 134,
+    "expected_class_count": 134,
+    "accepted": 124,
+    "mapped_parent_groups": 31,
+    "multi_child_groups": 30,
+    "valid_return_days": 1136,
+    "ret_with_all_amount_volume": 1136,
+    "market_adjusted_days": 1046,
+    "within_parent": {
+      "pairs": 228,
+      "raw_median": 0.6981142231558186,
+      "adjusted_median": 0.4278946758677148,
+      "both_upper_excess_pp": 4.514320477582675
+    },
+    "cross_parent": {
+      "pairs": 7398,
+      "raw_median": 0.469281309480139,
+      "adjusted_median": 0.042162242611100235,
+      "both_upper_excess_pp": 0.5499290978799393
+    },
+    "parent_positive_multichild_industry_days": 16902,
+    "minority_child_up_days": 859
+  }
+}

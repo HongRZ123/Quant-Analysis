@@ -1,0 +1,20 @@
+{
+  "candidates": 346,
+  "with_HDF": 275,
+  "with_published_HDF": 259,
+  "used": 259,
+  "parents": 122,
+  "n": 1136,
+  "same": {
+    "pairs": 271,
+    "raw": 0.6967220231659109,
+    "adjusted": 0.4396401902748257,
+    "both_upper_excess_pp": 4.644964198806043
+  },
+  "cross": {
+    "pairs": 33140,
+    "raw": 0.4441979467390724,
+    "adjusted": 0.057231393913188766,
+    "both_upper_excess_pp": 0.6770167714150663
+  }
+}
