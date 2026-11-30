@@ -1,0 +1,19 @@
+{
+  "candidates": 51398,
+  "series": 567,
+  "daily_rows": 768889,
+  "relationships": 140059,
+  "detections": 78319,
+  "daily_numeric_cells_exact": 35368894,
+  "case_numeric_cells_exact": 4677218,
+  "verified_financial_cross_sections": 45,
+  "max_eps_error_yuan": 1.0490417512443173e-07,
+  "verified_five_session_limit_cross_sections": 20,
+  "all_price_rows_reconciled": true,
+  "html_bytes": 98670,
+  "largest_chart_shard_bytes": 323596,
+  "shard_bytes": 72906972,
+  "shards": 567,
+  "matched_guidance_records": 75894,
+  "forecast_source_check": "000060.XSHE/2024-08-28/FY2024"
+}

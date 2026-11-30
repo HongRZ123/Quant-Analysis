@@ -1,0 +1,28 @@
+{
+  "series": 567,
+  "candidates": 51398,
+  "daily": 768889,
+  "main": 11065,
+  "nonoverlap": 1285,
+  "eps": 48465,
+  "strict": 23113,
+  "fixed": 48327,
+  "forecasts": 35045,
+  "errors": 29253,
+  "no_pre": 5745,
+  "no_post": 11181,
+  "broker_records": 537279,
+  "broker_mature": 396787,
+  "broker_stocks": 1375,
+  "guidance_pairs": 75894,
+  "guidance_inside": 62422,
+  "dates": [
+    "2005-01-04",
+    "2026-08-20"
+  ],
+  "filings": 296796,
+  "issuers": 5540,
+  "conflicting_values": 0,
+  "broker_stock_year_days": 331510,
+  "cutoff": "2026-08-20"
+}

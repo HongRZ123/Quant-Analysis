@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title><link rel="icon" type="image/svg+xml" href="https://hongrz.me/favicon.svg"><style>{{CSS}}</style></head>
+<body><header><a href="https://hongrz.me/">HongRZ</a><h1>{{TITLE}}</h1><p>{{SUMMARY}}</p><div class="meta">2026 年 11 月 30 日　·　沪深 A 股行业与中证产业主题</div></header>
+<main class="wrap"><nav aria-label="页内目录"><a href="#overview">样本与结果</a><a href="#atlas">逐行情图册</a><a href="#phenomena">九组现象</a><a href="#timing">时序对照</a><a href="#facts">历史事实</a><a href="#method">方法与数据</a></nav>
+<section id="overview"><h2>上涨行情和它的前后</h2><div class="numbers"><div><strong>{{COUNT}}</strong><span>前项识别的上涨候选</span></div><div><strong>{{EPS}}</strong><span>起点与终点均可比较成员 EPS</span></div><div><strong>{{MATURE}}</strong><span>终点预测可与后续年报配对</span></div></div>
+<p>{{INTRO}}</p><p>候选终点后 63 日中出现五日累计下跌至少 10% 的有 {{G}}。终点后 126 日价格与成员 EPS 同时下降的有 {{GH}}。同一市场波动可能计入多个相邻或嵌套候选。</p>
+{{DISTRIBUTIONS}}<p class="note">早期历史名册有事后补录。严格栏要求成分名册和季度财报均已在供应商处入库。{{PRE}} 段的前窗不足 126 个交易日，{{POST}} 段的后窗不足 252 个交易日。</p>
+<h3>各轮变动的分布</h3>{{TIMES}}<p class="note">上行从可见前窗首日到上涨段终点观察，门槛为价格升 5%、EPS 增 0.02 元；下行从终点向后观察，门槛为价格跌 10%、EPS 减 0.02 元。只在两条线都越阈时计日差。正值表示 EPS 较晚。价格与 EPS 的对数变动差仅用于两端 EPS 均高于 0.1 元的行情。</p></section>
+<section id="atlas"><h2>逐行情图册</h2><p>先选一个行业或题材，再查看其中的一轮上涨。图中的浅蓝区域从原行情起点到终点，两侧保留当时可观察的交易日。固定一段行情后，可以跨行业选取另一段比较。</p><div class="samples">{{EXAMPLES}}</div>
+<div class="casebar"><div class="controls"><label>行业名称、代码或版本<input type="search" id="sectorQuery" placeholder="如 光伏、801150、SW2014"></label><label>指数层级<select id="level"><option value="">全部层级</option><option value="0">中证主题</option><option value="1">申万一级</option><option value="2">申万二级</option><option value="3">申万三级</option></select></label><label>选择指数<select id="sector"></select></label><button type="button" class="primary" id="open">打开指数</button></div><small id="groupCount"></small></div>
+<div class="casebar" id="caseControls" hidden><div class="controls"><label>行情日期或编号<input type="search" id="caseQuery" placeholder="如 2020-07"></label><label>行情类型<select id="kind"><option value="">全部类型</option><option>主行情</option><option>内部短行情</option><option>近重复异口径</option></select></label><label>已出现的现象<select id="flag"><option value="">不限</option><option>AB</option><option>BC</option><option>CD</option><option>DE</option><option>EF</option><option>FG</option><option>G</option><option>GH</option><option>HI</option></select></label><label>选择行情<select id="candidate"></select></label></div><small id="matchCount"></small></div>
+<div class="status" id="status" role="status">可直接打开上方示例或自行选择指数。</div><button id="retry" hidden>重新加载所选指数</button><noscript>逐行情交互需要 JavaScript。总体结果、历史事实和下载链接可直接阅读。</noscript>
+<article id="detail" hidden><h3 class="caseTitle" id="caseTitle"></h3><div class="id" id="caseId"></div><p id="caseDesc"></p><div class="controls"><label>图表内容<select id="view"><option value="curves">价格与每股收益</option><option value="operating">经营与资本开支</option><option value="expect">市场预期、修正与兑现</option><option value="trade">广度、最近多板与成交</option></select></label><button id="csv">下载本段每日 CSV</button><button id="pin">固定本段用于比较</button><button id="unpin" disabled>清除固定</button></div><div id="pinned" class="status"></div><div id="comparison"></div>
+<p class="note">各图共享交易日期，纵轴按各自单位绘制。可点击曲线区域或移动日期滑块读取数值。曲线的断点表示资料不足。预期误差使用后来首次披露的财报。</p>
+<div class="reader"><label for="day">读取交易日</label><input type="range" id="day" step="1"><output id="dayText" for="day"></output></div><div id="dayRead" class="dailyread"></div><div id="plots" class="plots"></div>
+<details open><summary>本段的观测值和转折日期</summary><div id="caseValues"></div></details><details><summary>本段九组现象的观测状态</summary><div id="caseFlags"></div></details>
+<details><summary>原始识别与相关行情</summary><div id="triggers"></div><div id="rel" class="controls"></div></details><details><summary>窗口内的公告、预期与产业背景</summary><div id="localFacts"></div></details>
+</article></section>
+<section id="phenomena"><h2>原图的九组现象，在多少轮中可见</h2><p>原著图中的两条线分别是价格与 EPS，两者都可能已包含市场偏见的影响。各阶段在这里只用来提出观测问题。每一行单独判断，资料不足时保留缺测，同一行情可在多行出现。</p><h3>主行情中的观测比例</h3><ul class="stagebars">{{BARS}}</ul><p class="note">蓝条长度为出现数除以本行有效数。主行情共 {{MAIN}} 段；严格要求扩窗在本指数内互不重叠后剩 {{NON}} 段。规则会影响覆盖，短于 21 日的上涨段无法提供 DE 的完整比较。</p>{{STAGES}}
+<p class="note">完整分组包含行业、题材、年份、分类版本、行情类型和不同阈值。<a href="tables/phenomena.csv">分组频数</a> · <a href="tables/cooccurrence.csv">两两同现</a> · <a href="tables/sensitivity.csv">阈值敏感性</a> · <a href="{{BOOK}}#page=8">查看原著第 56 页示意图</a></p></section>
+<section id="timing"><h2>价格、认识修正与随后经营活动</h2><p>季末对照从自然季度出发。每季取一级行业此前 63 日相对市场的价格变化，在相同季末固定成员，比较下一自然季度的经营指标。表中为各季度横截面秩相关的等权均值和时间区块区间。</p>{{ASSOCIATION}}
+<p class="note">资本开支为购建长期资产实际支付的现金。同期政策、需求、信用和企业经营均可能改变这些相关值。上涨与下跌分组按此前绝对收益正负划分。</p>
+<h3>券商修正预测的前后</h3><p>同机构对同一公司、同一财年的净利预测发生至少 5% 的对称变动时，按公司汇总。第一反应日为严格晚于研报日期的首个交易日。单个公司相邻入选事件间隔超过 20 个交易日。表中相对收益均以申万 A 指为参照。</p>{{REVISIONS}}
+<p class="note">同日有多家机构时取中位修正幅度。研报可能响应已发生的股价变化；公告日之前的五日区间也可能包含发布日期当天的交易。</p>
+<h3>将预测配到后来公布的实际数</h3><p>券商样本形成 {{BROKER}} 条“公司—机构—财年—报告日”记录，其中 {{PAIRS}} 条得到可比的首次年报 EPS。公司归母净利润预告取得 {{GUIDE}} 条可配对的完整区间，{{HIT}} 条实际值落在区间内。券商与管理层口径分别汇总。</p><p class="note"><a href="tables/expectation_pairs.csv">按财年的误差与分位数</a> · <a href="tables/revision_returns.csv">按修正年份的市场反应</a> · <a href="tables/calendar_controls.csv">固定成员的季末对照</a></p></section>
+<section id="facts"><h2>把统计关联放回当时的公告</h2><p>定增的成交价格、募集资金到账、转股价下修以及董事会放弃行权，各有可查的文件。行业销量、政策和管理层目标另列为背景。点击同期行情可核对披露日前后的市场路径。</p><ul class="facts">{{FACTS_HTML}}</ul><p class="note">公司事实用披露日的历史指数名册关联，产业背景按明确相关的题材关联。这里选取可核查的个案，事实条数不代表全市场机制发生频率。</p></section>
+<section id="method"><h2>实验材料、方法与复算</h2><p>财务输入包含 {{FILING}} 条公司季度首次披露记录、{{ISSUERS}} 家公司。下列两张 Parquet 表可组合成任何一轮的独立逐日实验材料，图册也可直接导出当前行情。</p><details><summary>理论依据、时间对齐与计算口径</summary><div class="prose">{{METHOD}}</div></details>
+<h3>下载与核查</h3>{{DOWNLOADS}}<p class="note"><a href="{{PREVIOUS}}">前项行业上涨行情研究</a> · <a href="{{BOOK}}">索罗斯第一章英文节选</a></p></section></main>
+<footer class="wrap foot">HongRZ · Quant Analysis　｜　analysis-26-1130-1　｜　历史观察截止 2026-08-20</footer><script>{{SCRIPT}}</script></body></html>

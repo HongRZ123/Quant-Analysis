@@ -1,0 +1,32 @@
+{
+  "price_coverage": {
+    "source": "analysis-26-1124-1/results/price_coverage.csv",
+    "rows": 567,
+    "source_sha256": "2d784e5017f299150049d1d4764367b78097508d1e5f6782490955795929845e",
+    "snapshot_sha256": "16ab2daac9db8c918082561541006971ab5fc2ea497bc2d48479f06e0749a2bb"
+  },
+  "candidates": {
+    "source": "analysis-26-1124-1/results/candidates.csv",
+    "rows": 51398,
+    "source_sha256": "55baca0333c354665ad8e3b16e6ed505f093289523e803bb71075b92e639e0b1",
+    "snapshot_sha256": "2318e3f688a2404091e91ee90d2c10992a228d3048dafe5478315686547ae210"
+  },
+  "internal_summary": {
+    "source": "analysis-26-1124-1/results/internal_summary.csv",
+    "rows": 51398,
+    "source_sha256": "1b60318a44c0f91e4f07d2bbe7633f5a747512f5a1f1bf2d8f334eb77b163343",
+    "snapshot_sha256": "7d84bb8613571363feb98df6146591c1ac81b2a344333cbe5fe8eb549e9aa4be"
+  },
+  "interval_relationships": {
+    "source": "analysis-26-1124-1/results/interval_relationships.csv",
+    "rows": 140059,
+    "source_sha256": "58fc3eadc5c191652b4e89477f01f75d24fa7cab8320789274966f2d4fff1d6d",
+    "snapshot_sha256": "83319ce19ed0e889bb7be9f67cde245885800554bb8c327081b1709933cab132"
+  },
+  "detections": {
+    "source": "analysis-26-1124-1/results/detections.csv",
+    "rows": 78319,
+    "source_sha256": "6afe7501c3e6ee2a970eb03ab81e7446fbf3ded4bc4624d7b62691ae9df34f0c",
+    "snapshot_sha256": "fd99c80df8a1b749b13d085535fc5aa8dc7fc38ad7b9d7f728f09d5209933117"
+  }
+}
