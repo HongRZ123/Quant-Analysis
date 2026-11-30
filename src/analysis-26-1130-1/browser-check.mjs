@@ -70,7 +70,9 @@ try{
     } else await cmd('Page.navigate',{url:origin+'/Report.html'});
     await ready();
     const chunks=()=>requests.filter(u=>/\/assets\/s\d{3}\.js(?:\?|$)/.test(u));
-    assert.equal(chunks().length,0);receipt.no_initial_shards=true;
+    assert.equal(chunks().length,0);
+    assert(await ev("performance.getEntriesByType('resource').every(r=>!r.name.match(/\\/assets\\/s\\d{3}\\.js/))"));
+    receipt.no_initial_shards=true;
     await shot('overview-desktop');
     const choices=await ev("Array.from(document.querySelectorAll('.samples a')).map(a=>a.hash.slice(6))");
     const get=()=>ev("document.getElementById('caseId').textContent");
@@ -79,6 +81,15 @@ try{
     await click(choices[0]);assert.equal(chunks().length,1);receipt.first_case=choices[0];
     const stroke=await ev("Array.from(document.querySelectorAll('canvas.plot')).slice(0,2).map(c=>{const a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<a.length;i+=4)if(a[i]<40&&a[i+1]>60&&a[i+2]>110&&a[i+3]>100)n++;return n})");
     assert(stroke.every(n=>n>5));receipt.colored_plot_pixels=stroke;
+    const downloads=path.join(profile,'report-downloads');await mkdir(downloads,{recursive:true});
+    await cmd('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:downloads});
+    const expected=await ev("({count:active.c.right-active.c.left+1,first:active.c.window_start,last:active.c.window_end})");
+    await ev("document.getElementById('csv').click()");
+    const csv=await wait(()=>readFile(path.join(downloads,choices[0]+'.csv'),'utf8'));
+    const lines=csv.trim().split(/\r?\n/),dateCol=lines[0].replace(/^\uFEFF/,'').split(',').indexOf('date');
+    assert(dateCol>=0);assert.equal(lines.length-1,expected.count);
+    assert.equal(lines[1].split(',')[dateCol],expected.first);assert.equal(lines.at(-1).split(',')[dateCol],expected.last);
+    receipt.exported_case_days=expected.count;
     await ev("document.getElementById('plots').scrollIntoView()");await shot('curves-desktop');
     await ev("document.getElementById('pin').click()");await click(choices[1]);assert.equal(chunks().length,2);
     assert(await ev("document.querySelectorAll('#comparison tbody tr').length>5"));receipt.cross_industry_compare=true;

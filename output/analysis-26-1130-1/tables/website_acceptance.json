@@ -1,0 +1,102 @@
+{
+  "verified_at": "2026-11-30T16:14:14+08:00",
+  "article": "https://hongrz.me/journal/suo-luo-si-fan-rong-xiao-tiao-mo-xing-zai-a-gu-shi-chang-zhong-de-shi-zheng-shi-yan/",
+  "report": "https://hongrz.me/media/reports/20177c04-e1c0-4e3d-bc63-5c66372975b3/af99cf5aa161195fd83cc7d7/Report.html",
+  "release": "20261130-160642",
+  "public_evidence_commit": "14204de686fd419ba379be57adcab6aef297e2e7",
+  "anonymous_public_parquet_downloads": {
+    "cases.parquet": {
+      "bytes": 13574700,
+      "sha256": "d6f40b8b548e3d89e2647487575e626e8f3750932059da2059c384387e3b8e74",
+      "online_bytes_equal": true
+    },
+    "daily.parquet": {
+      "bytes": 27345591,
+      "sha256": "eaea3af584b973f0fa2bde5069ff38f342e82dd4a1f49d4f11dbe92de7c58c33",
+      "online_bytes_equal": true
+    }
+  },
+  "website_package": {
+    "files": 585,
+    "charts": 567,
+    "main_bytes": 98986,
+    "max_chart_bytes": 323596,
+    "chart_bytes": 72906972,
+    "public_evidence_links": [
+      "https://github.com/HongRZ123/Quant-Analysis/blob/14204de686fd419ba379be57adcab6aef297e2e7/output/analysis-26-1130-1/tables/cases.parquet",
+      "https://github.com/HongRZ123/Quant-Analysis/blob/14204de686fd419ba379be57adcab6aef297e2e7/output/analysis-26-1130-1/tables/daily.parquet",
+      "https://github.com/HongRZ123/Quant-Analysis/blob/14204de686fd419ba379be57adcab6aef297e2e7/src/analysis-26-1130-1/README.md"
+    ],
+    "content_hash": "af99cf5aa161195fd83cc7d7"
+  },
+  "live_http_comparison": {
+    "report_url": "https://hongrz.me/media/reports/20177c04-e1c0-4e3d-bc63-5c66372975b3/af99cf5aa161195fd83cc7d7/Report.html",
+    "verified_files": 585,
+    "verified_charts": 567,
+    "verified_bytes": 74331979,
+    "digest": "SHA-256",
+    "all_files_identical": true
+  },
+  "local_browser": {
+    "reference": {
+      "title": "A股行业上涨行情分析",
+      "font": "-apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, \"PingFang SC\", \"Noto Sans SC\", \"Microsoft YaHei\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "h1": "52px",
+      "styleRules": 1214
+    },
+    "no_initial_shards": true,
+    "first_case": "CSI_THEME-L0-931151-20250827-20260204",
+    "colored_plot_pixels": [
+      3329,
+      650
+    ],
+    "exported_case_days": 364,
+    "cross_industry_compare": true,
+    "deep_link_reload": true,
+    "within_series_cached": true,
+    "mobile_width": [
+      390,
+      390
+    ],
+    "rapid_switch": true,
+    "failed_load_retry": true,
+    "page_errors": [],
+    "case_requests": 8
+  },
+  "live_browser": {
+    "article": "https://hongrz.me/journal/suo-luo-si-fan-rong-xiao-tiao-mo-xing-zai-a-gu-shi-chang-zhong-de-shi-zheng-shi-yan/",
+    "report": "https://hongrz.me/media/reports/20177c04-e1c0-4e3d-bc63-5c66372975b3/af99cf5aa161195fd83cc7d7/Report.html",
+    "no_initial_shards": true,
+    "first_case": "CSI_THEME-L0-931151-20250827-20260204",
+    "colored_plot_pixels": [
+      3329,
+      650
+    ],
+    "exported_case_days": 364,
+    "cross_industry_compare": true,
+    "deep_link_reload": true,
+    "within_series_cached": true,
+    "mobile_width": [
+      390,
+      390
+    ],
+    "page_errors": [],
+    "case_requests": 3
+  },
+  "built_site_files": 2782,
+  "site_archive_sha256": "90f2f8dc9dcbdbed1c1cb2d2bc69c32799b331236f97ef0a29386c31cd86fdc3",
+  "publication_scope": {
+    "new_articles": 1,
+    "other_article_changes": 0,
+    "removed": 0,
+    "relocated": 0
+  },
+  "static_validation": {
+    "shared_build_and_isolated_dist_identical": true,
+    "verified_deep_links": 16,
+    "invalid_case_rejected": true,
+    "independent_portal_verified": true,
+    "errors": []
+  },
+  "browser_scope": "Chrome 158 on Windows; desktop 1440×1024 and an emulated 390×844 mobile viewport. Slow responses, injected 503 and retry tested on the final local web package."
+}
